@@ -81,6 +81,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .ctrl .tg{display:flex;align-items:center;justify-content:center;width:2.5em;height:2.5em;padding:0;margin-left:6px;border:1px solid var(--line)}
 .ctrl .tg svg{width:1.3em;height:1.3em;stroke:var(--fg);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body.ovl .ctrl{display:none}
+.ctrl .langs{display:flex;gap:4px}
+body.nothome .ctrl .langs{display:none}
 body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;background:rgba(255,255,255,.14)}body.sdark .ctrl .tg{border-color:#3a4560}body.sdark .ctrl .tg svg{stroke:#fff}
 /* scent select (navy) */
 .screen.dark{background:var(--navy);color:#fff}
@@ -126,7 +128,7 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 .d-close{position:absolute;right:3vw;top:3vh;z-index:3;appearance:none;border:0;background:rgba(255,255,255,.7);width:clamp(40px,4vw,54px);height:clamp(40px,4vw,54px);border-radius:50%;font-size:clamp(18px,2vw,26px);color:var(--navy);cursor:pointer}
 .d-actions{position:absolute;left:0;right:0;bottom:3.4vh;display:flex;justify-content:center}
 /* countdown */
-.count{font-size:clamp(14px,1.7vw,21px);font-weight:600;color:var(--fg);text-align:center;padding:1.6vh 0 .6vh}
+.count{appearance:none;border:0;background:none;font-family:inherit;cursor:pointer;font-size:clamp(14px,1.7vw,21px);font-weight:600;color:var(--fg);text-align:center;padding:1.6vh 0 .6vh}
 .count small{display:block;font-weight:400;color:var(--gray);font-size:.78em;margin-bottom:.5vh}
 /* receipt */
 #screenReceipt{justify-content:flex-start;padding:0}
@@ -175,7 +177,7 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 </head>
 <body>
 <div class="ctrl" id="ctrl">
-  <button data-lang="ko" class="on">한국어</button><button data-lang="en">EN</button><button data-lang="zh">中文</button><button data-lang="ja">日本語</button>
+  <span class="langs"><button data-lang="ko" class="on">한국어</button><button data-lang="en">EN</button><button data-lang="zh">中文</button><button data-lang="ja">日本語</button></span>
   <button class="tg" id="themeBtn" aria-label="dark mode"><svg viewBox="0 0 24 24" id="themeIcon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 </div>
 <div id="app">
@@ -273,7 +275,7 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 <!-- 12 접수증 -->
 <section class="screen" data-id="receipt" id="screenReceipt">
   <div class="rv-wrap fi"><div class="rv" id="rv"><div id="receipt"></div></div></div>
-  <div class="count fi" style="--d:.6s"><small data-t="printing"></small><span id="countTxt"></span></div>
+  <button class="count fi" id="countBtn" type="button" style="--d:.6s"><small data-t="printing"></small><span id="countTxt"></span></button>
 </section>
 </div>
 <div class="overlay" id="detail">
@@ -390,6 +392,7 @@ function go(id){
   const from = byId(cur), to = byId(id);
   from.classList.remove('active');
   document.body.classList.toggle('sdark', id === 'scent');
+  document.body.classList.toggle('nothome', id !== 'home');
   setTimeout(() => {
     cur = id; to.classList.add('active');
     if(id === 'letter') requestAnimationFrame(layoutPaper);
@@ -686,6 +689,7 @@ function startCountdown(){
     $('#countTxt').textContent = countText();
   }, 1000);
 }
+$('#countBtn').addEventListener('click', () => reset());
 function reset(){
   clearInterval(countT); clearTimeout(printT);
   Object.assign(state, fresh()); strokes = []; sigList = [];
