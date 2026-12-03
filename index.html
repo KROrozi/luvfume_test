@@ -74,6 +74,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .sig-card canvas{position:absolute;inset:0;width:100%;height:100%}
 .sig-card .base{position:absolute;left:6%;right:6%;bottom:24%;border-bottom:1.5px solid var(--fg);pointer-events:none}
 .sig-card .x{position:absolute;left:5%;bottom:28%;font-family:var(--disp);font-size:clamp(18px,2.4vw,30px);pointer-events:none}
+/* loading */
+.ld-t{font-size:clamp(22px,3vw,40px);font-weight:600;text-align:center}
+.ld-s{margin-top:1.6vh;font-size:clamp(14px,1.6vw,20px);color:var(--gray);text-align:center;max-width:26em}
+.ld-bar{position:relative;width:min(640px,76vw);height:34px;margin-top:7vh}
+.ld-track{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line);border-radius:2px}
+.ld-fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:0;background:var(--fg);border-radius:2px}
+.ld-paper{position:absolute;top:0;left:0;width:26px;height:32px;margin-left:-13px;transform:rotate(6deg);overflow:visible}
+.ld-paper path{fill:var(--bg);stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ld-paper path:nth-child(2),.ld-paper path:nth-child(3){fill:none}
 /* top-right controls */
 .ctrl{position:fixed;top:2vh;right:2.2vw;z-index:30;display:flex;gap:4px;align-items:center}
 .ctrl button{appearance:none;border:0;background:none;color:var(--gray);font:600 clamp(12px,1.3vw,15px) var(--sans);padding:.55em .7em;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
@@ -215,28 +224,28 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
   <button class="back" data-back data-t="back"></button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="q-en disp fi">TO</div><div class="q-ko fi" style="--d:.2s" data-t="qto"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phto" maxlength="30">
+  <input class="free fi" style="--d:.6s" data-ph="phto" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
   <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 <section class="screen q" data-id="q-feel" data-key="feeling" data-multi="3">
   <button class="back" data-back data-t="back"></button><div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
   <div class="q-en disp fi">Feeling</div><div class="q-ko fi" style="--d:.2s" data-t="qfeel"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phfeel" maxlength="30">
+  <input class="free fi" style="--d:.6s" data-ph="phfeel" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
   <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 <section class="screen q" data-id="q-wish" data-key="wish" data-multi="2">
   <button class="back" data-back data-t="back"></button><div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
   <div class="q-en disp fi">Wish</div><div class="q-ko fi" style="--d:.2s" data-t="qwish"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phwish" maxlength="30">
+  <input class="free fi" style="--d:.6s" data-ph="phwish" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
   <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 <section class="screen q" data-id="q-when" data-key="when" data-multi="0">
   <button class="back" data-back data-t="back"></button><div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
   <div class="q-en disp fi">When</div><div class="q-ko fi" style="--d:.2s" data-t="qwhen"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phwhen" maxlength="30">
+  <input class="free fi" style="--d:.6s" data-ph="phwhen" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
   <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 
@@ -270,6 +279,14 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
     <button class="btn ghost" id="clearSig" data-t="redo"></button>
     <button class="btn solid" id="finish" disabled data-t="submit"></button>
   </div>
+</section>
+
+<!-- 11.5 로딩 -->
+<section class="screen" data-id="loading" id="screenLoading">
+  <div class="ld-t fi" data-t="loadT"></div>
+  <div class="ld-s fi" style="--d:.2s" data-t="loadS"></div>
+  <div class="ld-bar fi" style="--d:.4s"><div class="ld-track"></div><div class="ld-fill" id="ldFill"></div>
+    <svg class="ld-paper" id="ldPaper" viewBox="0 0 28 34"><path d="M3 1h16l6 6v26H3z"/><path d="M19 1v6h6"/><path d="M8 15h12M8 20h12M8 25h8"/></svg></div>
 </section>
 
 <!-- 12 접수증 -->
@@ -320,7 +337,7 @@ ko:{touch:"화면을 터치해 주세요",touchShort:"터치",
  paperHead:"그 사람에게 전하고 싶은 한두마디를 남겨주세요",undo:"되돌리기",clearAll:"모두 지우기",doneWrite:"다 썼어요",
  sTitle:"6가지 핸드크림의 향을 맡아보고,<br>그 사람에게 전하고 싶은 향을 골라주세요",sSub:"향에 대해 더 자세히 알아보고 싶다면, 아래 ‘자세히 보기’를 눌러주세요",
  more:"자세히 보기",pick:"이 향으로 정할게요",picked:"이 향으로 정했어요",todo:"상세 내용을 준비하고 있어요.",
- signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
+ unpick:"선택 해제",loadT:"접수증을 만들고 있어요",loadS:"편지를 정성껏 접수하는 중이에요. 잠시만 기다려 주세요", signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
  rTitle:"접수증",rStamp:"수령",rFoot:"전하지 못한 말을 대신 접수했습니다.<br>안내원에게 접수증을 보여주세요.",
  printing:"접수증이 출력되고 있어요. 안내원에게 전달해 주세요",count:"{n}초 뒤에 첫 화면으로 돌아갑니다",
  noprint:"미리보기 화면에서는 자동 인쇄가 막혀 있어요. HTML 파일을 브라우저에서 직접 열어 주세요."},
@@ -338,7 +355,7 @@ en:{touch:"Touch the screen to begin",touchShort:"Touch",
  paperHead:"Leave a word or two for them",undo:"Undo",clearAll:"Clear all",doneWrite:"Done writing",
  sTitle:"Smell the 6 hand creams,<br>then choose the scent you want to give them",sSub:"To learn more about a scent, tap ‘Details’ below",
  more:"Details",pick:"I'll choose this scent",picked:"Scent chosen",todo:"Details coming soon.",
- signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
+ unpick:"Deselect",loadT:"Preparing your receipt",loadS:"Your letter is being received. Just a moment.", signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
  rTitle:"RECEIPT",rStamp:"Received",rFoot:"We have received the words you couldn't say.<br>Please show this receipt to the staff.",
  printing:"Your receipt is printing. Please hand it to the staff.",count:"Returning to the start screen in {n} seconds",
  noprint:"Auto print is blocked in this preview. Please open the HTML file directly in a browser."},
@@ -356,7 +373,7 @@ zh:{touch:"请触摸屏幕开始",touchShort:"触摸",
  paperHead:"请留下想对 TA 说的一两句话",undo:"撤销",clearAll:"全部清除",doneWrite:"写好了",
  sTitle:"闻一闻 6 款护手霜的香气,<br>选出想送给 TA 的香气",sSub:"想进一步了解香气,请点击下方“查看详情”",
  more:"查看详情",pick:"就选这个香气",picked:"已选择此香气",todo:"详情准备中。",
- signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
+ unpick:"取消选择",loadT:"正在制作受理单",loadS:"正在为你受理这封信,请稍候", signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
  rTitle:"受理单",rStamp:"已领取",rFoot:"没能说出口的话,我们已代为受理。<br>请向工作人员出示此受理单。",
  printing:"受理单正在打印,请交给工作人员。",count:"{n} 秒后将返回首页",
  noprint:"预览画面中无法自动打印,请在浏览器中直接打开 HTML 文件。"},
@@ -374,7 +391,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  paperHead:"その人に伝えたい言葉を一言二言残してください",undo:"元に戻す",clearAll:"すべて消す",doneWrite:"書き終えました",
  sTitle:"6種類のハンドクリームの香りを試して、<br>その人に贈りたい香りを選んでください",sSub:"香りについて詳しく知りたい方は、下の「詳しく見る」をタップしてください",
  more:"詳しく見る",pick:"この香りに決める",picked:"この香りに決めました",todo:"詳細は準備中です。",
- signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
+ unpick:"選択を解除",loadT:"受付票を作成しています",loadS:"お手紙をお預かりしています。少々お待ちください", signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
  rTitle:"受付票",rStamp:"受取",rFoot:"伝えられなかった言葉をお預かりしました。<br>スタッフに受付票をお見せください。",
  printing:"受付票を印刷中です。スタッフにお渡しください。",count:"{n}秒後に最初の画面に戻ります",
  noprint:"プレビュー画面では自動印刷がブロックされています。HTMLファイルをブラウザで直接開いてください。"}
@@ -397,6 +414,7 @@ function go(id){
     cur = id; to.classList.add('active');
     if(id === 'letter') requestAnimationFrame(layoutPaper);
     if(id === 'sign') requestAnimationFrame(layoutSig);
+    if(id === 'loading') startLoading();
     if(id === 'receipt'){ requestAnimationFrame(fitReceipt); startCountdown(); }
     busy = false;
   }, FADE_OUT);
@@ -589,10 +607,11 @@ SCENTS.forEach(s => {
   arches.appendChild(col);
 });
 function pickScent(id){
-  state.scent = id;
-  arches.classList.add('has');
-  $$('.arch', arches).forEach(a => a.classList.toggle('sel', a.dataset.id === id));
-  $('#scentNext').disabled = false; poke();
+  state.scent = (state.scent === id) ? null : id;     // 다시 누르면 선택 해제
+  const has = !!state.scent;
+  arches.classList.toggle('has', has);
+  $$('.arch', arches).forEach(a => a.classList.toggle('sel', has && a.dataset.id === state.scent));
+  $('#scentNext').disabled = !has; poke();
 }
 arches.addEventListener('click', e => {
   const more = e.target.closest('[data-more]'); if(more){ openDetail(more.dataset.more); return; }
@@ -607,7 +626,7 @@ function openDetail(id){
   const meta = s.meta.length ? `<div class="d-meta">${s.meta.map(m => { const v = pk(m.v); return `<div class="r"><span class="lb">${esc(pk(m.l))}</span><span class="ln"></span><span class="m">${ICONS[m.icon]||''}${esc(m.w)}</span>${v ? `<span class="ln"></span><span class="v">${esc(v)}</span>` : ''}</div>`; }).join('')}</div>` : '';
   $('#dLeft').innerHTML = stampSvg(s) + `<div class="d-name">${esc(s.en || s.ko)}</div>` + lines + meta;
   $('#dRight').innerHTML = s.notes ? Object.entries(s.notes).map(([k,v]) => `<div><b>${k}</b><span>${esc(pk(v))}</span></div>`).join('') : '';
-  $('#dPick').textContent = state.scent === id ? tt.picked : tt.pick;
+  $('#dPick').textContent = state.scent === id ? tt.unpick : tt.pick;
   $('#detail').classList.add('on'); document.body.classList.add('ovl'); poke();
 }
 const closeDetail = () => { $('#detail').classList.remove('on'); document.body.classList.remove('ovl'); };
@@ -675,7 +694,21 @@ function fitReceipt(){
 window.addEventListener('resize', () => { if(cur==='letter') layoutPaper(); if(cur==='sign') layoutSig(); if(cur==='receipt') fitReceipt(); });
 
 
-$('#finish').addEventListener('click', () => { buildReceipt(); go('receipt'); });
+const LOAD_MS = 12000; let loadRaf = 0;
+function startLoading(){
+  cancelAnimationFrame(loadRaf);
+  const fill = $('#ldFill'), paper = $('#ldPaper'), bar = $('.ld-bar'), t0 = performance.now();
+  const ease = p => p < .7 ? p/.7*.55 : p < .9 ? .55 + (p-.7)/.2*.3 : .85 + (p-.9)/.1*.15;   // 끝에서 천천히
+  const tick = now => {
+    if(cur !== 'loading') return;
+    const p = Math.min(1, (now - t0)/LOAD_MS), x = ease(p) * bar.clientWidth;
+    fill.style.width = x + 'px'; paper.style.left = x + 'px';
+    if(p < 1) loadRaf = requestAnimationFrame(tick); else go('receipt');
+  };
+  fill.style.width = '0'; paper.style.left = '0';
+  loadRaf = requestAnimationFrame(tick);
+}
+$('#finish').addEventListener('click', () => { buildReceipt(); go('loading'); });
 /* 접수증: 화면에 한 번 보여 주고 자동 출력, 60초 카운트 후 첫 화면으로 */
 let countT = null, printT = null, countLeft = 0;
 const COUNT = 60, NOPRINT = new URLSearchParams(location.search).has('noprint');
@@ -691,7 +724,7 @@ function startCountdown(){
 }
 $('#countBtn').addEventListener('click', () => reset());
 function reset(){
-  clearInterval(countT); clearTimeout(printT);
+  cancelAnimationFrame(loadRaf); clearInterval(countT); clearTimeout(printT);
   Object.assign(state, fresh()); strokes = []; sigList = [];
   arches.classList.remove('has'); $$('.arch', arches).forEach(a => a.classList.remove('sel')); $('#scentNext').disabled = true; closeDetail();
   $$('.free').forEach(i => i.value = '');
@@ -700,7 +733,7 @@ function reset(){
   go('home');
 }
 /* 5분 동안 터치가 없으면 처음으로 */
-function poke(){ clearTimeout(idleT); idleT = setTimeout(() => { if(cur !== 'home' && cur !== 'receipt') reset(); }, 5*60*1000); }
+function poke(){ clearTimeout(idleT); idleT = setTimeout(() => { if(cur !== 'home' && cur !== 'receipt' && cur !== 'loading') reset(); }, 5*60*1000); }
 ['pointerdown','keydown'].forEach(ev => document.addEventListener(ev, poke, true));
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2600); }
 
