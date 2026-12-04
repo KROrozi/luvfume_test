@@ -19,6 +19,8 @@
 :root{--navy:#141E33;--fg:#141E33;--gray:#8A909E;--line:#C9CDD6;--bg:#fff;
  --disp:"South Amsterdam DEMO","Baskervville",Georgia,serif;
  --sans:Pretendard,-apple-system,"Noto Sans KR",sans-serif}
+body.rcpt{--fg:#fff;--bg:#141E33;--gray:#aab1c3;--line:#33405c}
+body.rcpt .ctrl{display:none}
 body.dk{--fg:#fff;--bg:#141E33;--gray:#aab1c3;--line:#33405c}
 body.l-zh{--sans:Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif}
 body.l-ja{--sans:Pretendard,"Noto Sans JP","Noto Sans KR",sans-serif}
@@ -86,9 +88,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .fwrap.has .uundo{opacity:1;pointer-events:auto}
 /* intro shapes — 모두 라인, 한 가지 모션(변형+회전) 반복 */
 .shp{--u:clamp(26px,3.3vw,46px);display:flex;align-items:center;justify-content:center;height:calc(var(--u)*1.7);margin-bottom:4vh}
-.shp i{display:block;width:var(--u);height:var(--u);border:2px solid var(--fg);background:none;will-change:transform,border-radius}
+.shp i{display:block;width:var(--u);height:var(--u);border:0;background:var(--fg);will-change:transform,border-radius}
 .shp svg{width:calc(var(--u)*1.25);height:calc(var(--u)*1.25);overflow:visible;will-change:transform}
-.shp svg path{stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.shp svg path{fill:var(--fg);stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
 .s-a i{border-radius:50%}
 .screen.active .s-a i{animation:blob 7s ease-in-out 1s infinite}
 .s-b i{border-radius:50%}
@@ -168,7 +170,7 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 .count small{display:block;font-weight:400;color:var(--gray);font-size:.78em;margin-bottom:.5vh}
 /* receipt */
 #screenReceipt{justify-content:flex-start;padding:0}
-.rv-wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;overflow-x:hidden;padding:7vh 0 2vh;-webkit-overflow-scrolling:touch}
+.rv-wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;overflow-x:hidden;padding:0;-webkit-overflow-scrolling:touch}
 .rv{zoom:var(--z,1);width:100mm;height:229mm;flex:none}
 #receipt{width:100mm;height:229mm;background:#141E33;color:#1B2A49;display:flex;flex-direction:column;overflow:hidden;font-family:var(--sans);-webkit-user-select:none}
 #receipt .sheet{flex:1;min-height:0;margin-top:.3mm;background:#fff;border-radius:50mm 50mm 0 0;padding:8.5mm 12.3mm 7mm;display:flex;flex-direction:column}
@@ -447,10 +449,11 @@ function go(id){
   busy = true;
   const from = byId(cur), to = byId(id);
   from.classList.remove('active');
+  if(cur === 'receipt') document.body.classList.remove('rcpt');
   document.body.classList.toggle('sdark', id === 'scent');
   document.body.classList.toggle('nothome', id !== 'home');
   setTimeout(() => {
-    cur = id; to.classList.add('active');
+    cur = id; to.classList.add('active'); document.body.classList.toggle('rcpt', id === 'receipt');
     if(id === 'letter') requestAnimationFrame(layoutPaper);
     if(id === 'sign') requestAnimationFrame(layoutSig);
     if(id === 's3'){ try{ $('#octSvg').setCurrentTime(0); }catch(e){} }
