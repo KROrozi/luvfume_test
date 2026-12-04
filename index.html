@@ -11,7 +11,7 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"THE GIFT HOTEL : POST OFFICE","short_name":"POST OFFICE","display":"fullscreen","orientation":"landscape","background_color":"#ffffff","theme_color":"#141E33","start_url":"."}'>
 <title>THE GIFT HOTEL : POST OFFICE</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
 <style>
 /* 영문 서체: South Amsterdam DEMO 파일을 같은 폴더에 SouthAmsterdam.woff2 로 넣으면 자동 적용됩니다.
    없으면 Baskervville → serif 순서로 대체됩니다. */
@@ -66,8 +66,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
  padding:.7em 1.5em;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .chip.on{background:var(--fg);color:var(--bg)}
 .chip:active{transform:scale(.97)}
-.free{margin:4vh 0 4vh;width:min(620px,84vw);border:0;border-bottom:1.5px solid var(--fg);background:transparent;text-align:center;
- font:500 clamp(15px,1.9vw,24px) var(--sans);color:var(--fg);padding:.6em .2em;outline:none;-webkit-user-select:text;user-select:text;border-radius:0}
+.fwrap{position:relative;margin:4vh 0;width:min(620px,84vw)}
+.free{margin:0;width:100%;border:0;border-bottom:1.5px solid var(--fg);background:transparent;text-align:center;
+ font:500 clamp(15px,1.9vw,24px) var(--sans);color:var(--fg);padding:.6em 5.6em;outline:none;-webkit-user-select:text;user-select:text;border-radius:0}
 .free::placeholder{color:var(--gray);font-weight:400}
 .cap{font-size:clamp(12px,1.3vw,16px);color:var(--gray);margin-top:-2.4vh;margin-bottom:3.2vh}
 /* paper (letter) */
@@ -80,6 +81,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .sig-card canvas{position:absolute;inset:0;width:100%;height:100%}
 .sig-card .base{position:absolute;left:6%;right:6%;bottom:24%;border-bottom:1.5px solid var(--fg);pointer-events:none}
 .sig-card .x{position:absolute;left:5%;bottom:28%;font-family:var(--disp);font-size:clamp(18px,2.4vw,30px);pointer-events:none}
+.uundo{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.35em;appearance:none;border:1px solid var(--line);background:transparent;color:var(--gray);font:500 clamp(12px,1.3vw,15px) var(--sans);padding:.5em .9em;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.uundo svg{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fwrap.has .uundo{opacity:1;pointer-events:auto}
 /* intro shapes — 모두 라인, 한 가지 모션(변형+회전) 반복 */
 .shp{--u:clamp(26px,3.3vw,46px);display:flex;align-items:center;justify-content:center;height:calc(var(--u)*1.7);margin-bottom:4vh}
 .shp i{display:block;width:var(--u);height:var(--u);border:2px solid var(--fg);background:none;will-change:transform,border-radius}
@@ -98,14 +102,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .g-logo{margin-bottom:1vh}
 .row .btn.sm,.row .btn.ghost{font-size:clamp(13px,1.4vw,17px)}
 /* loading */
-.ld-t{font-size:clamp(22px,3vw,40px);font-weight:600;text-align:center}
-.ld-s{margin-top:1.6vh;font-size:clamp(14px,1.6vw,20px);color:var(--gray);text-align:center;max-width:26em}
+.ld-t{font-size:clamp(20px,2.6vw,36px);font-weight:600;text-align:center;line-height:1.5;min-height:3em;max-width:22em;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;word-break:keep-all}
+.ld-t.out{opacity:0}
 .ld-bar{position:relative;width:min(640px,76vw);height:34px;margin-top:7vh}
 .ld-track{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line);border-radius:2px}
 .ld-fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:0;background:var(--fg);border-radius:2px}
-.ld-paper{position:absolute;top:0;left:0;width:26px;height:32px;margin-left:-13px;transform:rotate(6deg);overflow:visible}
-.ld-paper path{fill:var(--bg);stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.ld-paper path:nth-child(2),.ld-paper path:nth-child(3){fill:none}
+.ld-paper{position:absolute;top:4px;left:0;width:38px;height:27px;margin-left:-19px;transform:rotate(-6deg);overflow:visible}
+.ld-paper rect,.ld-paper path{fill:var(--bg);stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ld-paper path{fill:none}
 /* top-right controls */
 .ctrl{position:fixed;top:2vh;right:2.2vw;z-index:30;display:flex;gap:4px;align-items:center}
 .ctrl button{appearance:none;border:0;background:none;color:var(--gray);font:600 clamp(12px,1.3vw,15px) var(--sans);padding:.55em .7em;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
@@ -165,35 +169,40 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 /* receipt */
 #screenReceipt{justify-content:flex-start;padding:0}
 .rv-wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;overflow-x:hidden;padding:7vh 0 2vh;-webkit-overflow-scrolling:touch}
-.rv{zoom:var(--z,1);width:100mm;height:240mm;flex:none}
-#receipt{width:100mm;height:240mm;background:#fff;color:#141E33;padding:7mm 7mm 6mm;display:flex;flex-direction:column;overflow:hidden;font-family:var(--sans);-webkit-user-select:none}
-#receipt>*{flex:none}
-#receipt .rlogo{width:58mm;margin:0 auto 2.6mm;display:block}
-#receipt .rt{text-align:center;font-family:var(--disp);font-size:7.2mm;letter-spacing:.14em;line-height:1}
-#receipt .rk{text-align:center;font-size:3.5mm;font-weight:700;letter-spacing:.5em;margin:1.4mm 0 3mm;padding-left:.5em}
-#receipt .meta{display:flex;justify-content:space-between;font-size:3mm;font-weight:500;border-top:.3mm solid #141E33;border-bottom:.3mm solid #141E33;padding:1.6mm 0}
-#receipt .meta span:first-child{font-family:var(--disp);font-size:3.3mm}
-#receipt .items{margin:3.4mm 0 3mm;display:grid;gap:3mm}
-#receipt .it{display:grid;grid-template-columns:22mm 1fr;gap:2mm;align-items:baseline}
-#receipt .it em{font-family:var(--disp);font-style:normal;font-size:4mm;letter-spacing:.04em}
-#receipt .it div{font-size:3.9mm;font-weight:600;line-height:1.4;word-break:keep-all}
-#receipt .it small{display:block;font-size:3mm;font-weight:400;color:#5a6277;margin-top:.4mm}
-#receipt .lab{font-family:var(--disp);font-size:3.8mm;margin:2mm 0 1.4mm;letter-spacing:.04em}
-#receipt .letter{border:0}
-#receipt .letter img{display:block;width:100%}
-#receipt .sg{display:flex;align-items:flex-end;gap:3mm;margin-top:4mm}
-#receipt .sg .lab{margin:0 0 1.2mm}
-#receipt .sg .box{flex:1;border-bottom:.3mm solid #141E33;height:17mm;display:flex;align-items:flex-end;justify-content:center}
-#receipt .sg img{max-height:16mm;max-width:100%}
-#receipt .foot{margin-top:auto;display:flex;align-items:center;gap:3.2mm;border-top:.3mm dashed #141E33;padding-top:2.6mm}
-#receipt .stamp{flex:none;width:17mm;height:17mm;border:.35mm dashed #141E33;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.7mm;font-weight:700;line-height:1.25}
-#receipt .stamp small{font-family:var(--disp);font-weight:400;font-size:2.2mm}
-#receipt .foot p{margin:0;font-size:2.6mm;line-height:1.5;font-weight:500;word-break:keep-all}
-#receipt .foot p b{font-family:var(--disp);font-weight:400;font-size:3mm}
+.rv{zoom:var(--z,1);width:100mm;height:250mm;flex:none}
+#receipt{width:100mm;height:250mm;background:#141E33;color:#1B2A49;display:flex;flex-direction:column;overflow:hidden;font-family:var(--sans);-webkit-user-select:none}
+#receipt .sheet{flex:1;min-height:0;margin-top:.3mm;background:#fff;border-radius:50mm 50mm 0 0;padding:8.5mm 12.3mm 7mm;display:flex;flex-direction:column}
+#receipt .sheet>*{flex:none}
+#receipt .rlogo{width:34mm;margin:0 auto;display:block}
+#receipt .rlogo path{fill:#141E33}
+#receipt .rt{text-align:center;font-family:Baskervville,var(--disp),serif;font-size:7.3mm;letter-spacing:.05em;line-height:1;margin-top:5mm;font-weight:400}
+#receipt .rk{text-align:center;font-size:3.1mm;font-weight:700;letter-spacing:.35em;padding-left:.35em;margin:2.6mm 0 3.4mm;color:#1B2A49}
+#receipt .dash{border-top:.25mm dashed #b9bdcc}
+#receipt .dash.g{border-color:#c9cbb0}
+#receipt .rows{display:grid;gap:3.2mm;padding:4.2mm 0}
+#receipt .rows .it{display:flex;justify-content:space-between;align-items:baseline;gap:3mm}
+#receipt .rows em{font-family:Baskervville,var(--disp),serif;font-style:normal;font-weight:700;font-size:3.2mm;letter-spacing:.03em;color:#5a6788;white-space:nowrap}
+#receipt .rows span{font-size:3.9mm;font-weight:400;text-align:right;line-height:1.35;word-break:keep-all;color:#1B2A49}
+#receipt .rletter{padding:4mm 0;display:flex;justify-content:center}
+#receipt .rletter img{display:block;width:100%}
+#receipt .rscent{display:flex;justify-content:space-between;align-items:center;gap:3mm;padding:4mm 0}
+#receipt .rscent .l{flex:1;min-width:0}
+#receipt .rscent .cs{font-family:Baskervville,serif;font-style:italic;font-size:2.8mm;color:#8a93ad}
+#receipt .rscent .lead{font-size:3.1mm;font-weight:500;color:#5a6788;margin-top:1.4mm}
+#receipt .rscent .nm{font-size:5mm;font-weight:700;margin-top:1.4mm;line-height:1.25;word-break:keep-all}
+#receipt .rscent .ds{font-size:3.2mm;line-height:1.5;color:#5a6788;margin-top:1.6mm;word-break:keep-all}
+#receipt .rscent .st{flex:none;width:22.6mm;height:28.9mm;background-size:cover;background-position:center}
+#receipt .sgl{text-align:center;font-size:3.2mm;font-weight:600;letter-spacing:.1em;color:#5a6788;margin-top:3mm}
+#receipt .sgi{height:11mm;display:flex;justify-content:center;align-items:center;margin-top:1.4mm}
+#receipt .sgi img{max-height:100%;max-width:100%}
+#receipt .rfoot{text-align:center;font-size:2.9mm;font-weight:600;color:#5a6788;line-height:1.6;margin-top:3.6mm;word-break:keep-all}
+#receipt .rqr{display:flex;align-items:center;justify-content:center;gap:3.2mm;margin-top:auto;padding-top:3mm}
+#receipt .rqr svg{width:16mm;height:16mm;flex:none;display:block}
+#receipt .rqr p{margin:0;width:38mm;font-size:2.6mm;line-height:1.5;color:#5a6788;font-weight:500;word-break:keep-all}
 .toast{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.8em 1.6em;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s}
 .toast.on{opacity:1}
 @media print{
- @page{size:100mm 240mm;margin:0}
+ @page{size:100mm 250mm;margin:0}
  html,body{height:auto;overflow:visible;background:#fff}
  #app>.screen,.toast{display:none!important}
  #app>#screenReceipt{display:block!important;position:static;opacity:1;visibility:visible;padding:0}
@@ -201,10 +210,10 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
  .rv-wrap{display:block;overflow:visible}
  .rv{zoom:1!important;position:fixed;left:0;top:0;padding:0}
  .rv-wrap{padding:0!important;overflow:visible!important}
+ .ctrl{display:none!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .logo path{fill:var(--fg)}
-#receipt .rlogo path{fill:#141E33}
 </style>
 </head>
 <body>
@@ -251,29 +260,29 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
   <button class="back" data-back data-t="back"></button><div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="q-en disp fi">TO</div><div class="q-ko fi" style="--d:.2s" data-t="qto"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phto" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-  <div class="row fi" style="--d:.8s"><button class="btn ghost" data-uundo type="button" data-t="undo"></button><button class="btn ghost" data-udel type="button" data-t="delChar"></button><button class="btn solid" data-next disabled data-t="next"></button></div>
+  <div class="fwrap fi" style="--d:.6s"><input class="free fi" data-ph="phto" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="uundo" data-uundo type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-t="undo"></span></button></div>
+  <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 <section class="screen q" data-id="q-feel" data-key="feeling" data-multi="3">
   <button class="back" data-back data-t="back"></button><div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
-  <div class="q-en disp fi">Feeling</div><div class="q-ko fi" style="--d:.2s" data-t="qfeel"></div>
+  <div class="q-en disp fi">SUBJECT</div><div class="q-ko fi" style="--d:.2s" data-t="qfeel"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phfeel" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-  <div class="row fi" style="--d:.8s"><button class="btn ghost" data-uundo type="button" data-t="undo"></button><button class="btn ghost" data-udel type="button" data-t="delChar"></button><button class="btn solid" data-next disabled data-t="next"></button></div>
+  <div class="fwrap fi" style="--d:.6s"><input class="free fi" data-ph="phfeel" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="uundo" data-uundo type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-t="undo"></span></button></div>
+  <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 <section class="screen q" data-id="q-wish" data-key="wish" data-multi="2">
   <button class="back" data-back data-t="back"></button><div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
-  <div class="q-en disp fi">Wish</div><div class="q-ko fi" style="--d:.2s" data-t="qwish"></div>
+  <div class="q-en disp fi">WISH</div><div class="q-ko fi" style="--d:.2s" data-t="qwish"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phwish" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-  <div class="row fi" style="--d:.8s"><button class="btn ghost" data-uundo type="button" data-t="undo"></button><button class="btn ghost" data-udel type="button" data-t="delChar"></button><button class="btn solid" data-next disabled data-t="next"></button></div>
+  <div class="fwrap fi" style="--d:.6s"><input class="free fi" data-ph="phwish" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="uundo" data-uundo type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-t="undo"></span></button></div>
+  <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 <section class="screen q" data-id="q-when" data-key="when" data-multi="0">
   <button class="back" data-back data-t="back"></button><div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
-  <div class="q-en disp fi">When</div><div class="q-ko fi" style="--d:.2s" data-t="qwhen"></div>
+  <div class="q-en disp fi">SEND DATE</div><div class="q-ko fi" style="--d:.2s" data-t="qwhen"></div>
   <div class="chips fi" style="--d:.4s"></div>
-  <input class="free fi" style="--d:.6s" data-ph="phwhen" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-  <div class="row fi" style="--d:.8s"><button class="btn ghost" data-uundo type="button" data-t="undo"></button><button class="btn ghost" data-udel type="button" data-t="delChar"></button><button class="btn solid" data-next disabled data-t="next"></button></div>
+  <div class="fwrap fi" style="--d:.6s"><input class="free fi" data-ph="phwhen" maxlength="30" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="uundo" data-uundo type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-t="undo"></span></button></div>
+  <div class="fi" style="--d:.8s"><button class="btn solid" data-next disabled data-t="next"></button></div>
 </section>
 
 <!-- 9 편지 -->
@@ -310,10 +319,9 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 
 <!-- 11.5 로딩 -->
 <section class="screen" data-id="loading" id="screenLoading">
-  <div class="ld-t fi" data-t="loadT"></div>
-  <div class="ld-s fi" style="--d:.2s" data-t="loadS"></div>
+  <div class="ld-t" id="ldMsg"></div>
   <div class="ld-bar fi" style="--d:.4s"><div class="ld-track"></div><div class="ld-fill" id="ldFill"></div>
-    <svg class="ld-paper" id="ldPaper" viewBox="0 0 28 34"><path d="M3 1h16l6 6v26H3z"/><path d="M19 1v6h6"/><path d="M8 15h12M8 20h12M8 25h8"/></svg></div>
+    <svg class="ld-paper" id="ldPaper" viewBox="0 0 36 26"><rect x="1.5" y="1.5" width="33" height="23" rx="2.5"/><path d="M2.5 3.5 18 15 33.5 3.5"/></svg></div>
 </section>
 
 <!-- 12 접수증 -->
@@ -348,6 +356,80 @@ const isDark = () => document.body.classList.contains('dk');
 const INK = () => isDark() ? '#FFFFFF' : NAVY;
 const SANS = () => getComputedStyle(document.body).getPropertyValue('--sans') || 'Pretendard, sans-serif';
 const FADE_OUT = 650;
+/* ---------- QR */
+/* 최소 QR 인코더 (바이트 모드, 오류정정 M, 버전 1~10) */
+function qrMatrix(text){
+  const data = Array.from(new TextEncoder().encode(text));
+  const ECC = [0,10,16,26,18,24,16,18,22,22,26], BLK = [0,1,1,1,2,2,4,4,4,5,5];
+  const rawModules = v => { let r = (16*v+128)*v+64; if(v>=2){ const a = Math.floor(v/7)+2; r -= (25*a-10)*a-55; if(v>=7) r -= 36; } return r; };
+  let ver = 1;
+  for(;; ver++){
+    if(ver > 10) throw new Error('QR too long');
+    const cap = Math.floor(rawModules(ver)/8) - ECC[ver]*BLK[ver];
+    const ccBits = ver < 10 ? 8 : 16;
+    if(4 + ccBits + data.length*8 <= cap*8) break;
+  }
+  const size = ver*4 + 17, capBytes = Math.floor(rawModules(ver)/8) - ECC[ver]*BLK[ver];
+  // 비트열
+  const bits = [], push = (v, n) => { for(let i=n-1;i>=0;i--) bits.push((v>>>i)&1); };
+  push(4, 4); push(data.length, ver < 10 ? 8 : 16); data.forEach(b => push(b, 8));
+  push(0, Math.min(4, capBytes*8 - bits.length)); while(bits.length % 8) bits.push(0);
+  for(let p = 0xEC; bits.length < capBytes*8; p ^= 0xEC ^ 0x11) push(p, 8);
+  const dc = []; for(let i=0;i<bits.length;i+=8) dc.push(parseInt(bits.slice(i,i+8).join(''), 2));
+  // 리드솔로몬
+  const exp = new Array(512), log = new Array(256); let x = 1;
+  for(let i=0;i<255;i++){ exp[i] = x; log[x] = i; x <<= 1; if(x & 256) x ^= 0x11D; }
+  for(let i=255;i<512;i++) exp[i] = exp[i-255];
+  const mul = (a,b) => (a && b) ? exp[log[a]+log[b]] : 0;
+  const gen = n => { let g = [1]; for(let i=0;i<n;i++){ const ng = new Array(g.length+1).fill(0); g.forEach((c,j) => { ng[j] ^= c; ng[j+1] ^= mul(c, exp[i]); }); g = ng; } return g; };
+  const rs = (d, n) => { const g = gen(n), r = new Array(n).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); for(let i=0;i<n;i++) r[i] ^= mul(g[i+1], f); }); return r; };
+  const nb = BLK[ver], ne = ECC[ver], total = Math.floor(rawModules(ver)/8), shortLen = Math.floor(total/nb) - ne, nShort = nb - total % nb;
+  const blocks = []; let k = 0;
+  for(let i=0;i<nb;i++){ const len = shortLen + (i < nShort ? 0 : 1); const d = dc.slice(k, k+len); k += len; blocks.push({d, e: rs(d, ne)}); }
+  const cw = [];
+  for(let i=0;i<=shortLen;i++) blocks.forEach(b => { if(i < b.d.length) cw.push(b.d[i]); });
+  for(let i=0;i<ne;i++) blocks.forEach(b => cw.push(b.e[i]));
+  // 매트릭스
+  const m = Array.from({length:size}, () => new Array(size).fill(false)), f = Array.from({length:size}, () => new Array(size).fill(false));
+  const set = (r,c,v) => { m[r][c] = v; f[r][c] = true; };
+  const finder = (r0,c0) => { for(let dy=-1;dy<=7;dy++) for(let dx=-1;dx<=7;dx++){ const r=r0+dy,c=c0+dx; if(r<0||c<0||r>=size||c>=size) continue; const d = Math.max(Math.abs(dy-3), Math.abs(dx-3)); set(r,c, d !== 2 && d !== 4); } };
+  finder(0,0); finder(0,size-7); finder(size-7,0);
+  for(let i=8;i<size-8;i++){ set(6,i,i%2===0); set(i,6,i%2===0); }
+  if(ver >= 2){
+    const na = Math.floor(ver/7)+2, step = Math.ceil((ver*4+4)/(na*2-2))*2, pos = [6];
+    for(let p=size-7; pos.length<na; p-=step) pos.splice(1,0,p);
+    pos.forEach((r,i) => pos.forEach((c,j) => { if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0)) return;
+      for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++) set(r+dy,c+dx, Math.max(Math.abs(dx),Math.abs(dy)) !== 1); }));
+  }
+  for(let i=0;i<9;i++){ if(!f[8][i]) set(8,i,false); if(!f[i][8]) set(i,8,false); }
+  for(let i=0;i<8;i++){ set(8,size-1-i,false); set(size-1-i,8,false); }
+  set(size-8,8,true);
+  if(ver >= 7){ let r = ver; for(let i=0;i<12;i++) r = (r<<1) ^ ((r>>>11)*0x1F25); const v = (ver<<12)|r;
+    for(let i=0;i<18;i++){ const b = (v>>>i)&1, a = size-11+i%3, c = Math.floor(i/3); set(a,c,!!b); set(c,a,!!b); } }
+  const place = mask => {
+    const g = m.map(r => r.slice()); let i = 0; const bitsAll = []; cw.forEach(b => push2(b)); function push2(b){ for(let j=7;j>=0;j--) bitsAll.push((b>>>j)&1); }
+    for(let right=size-1; right>=1; right-=2){ if(right===6) right = 5;
+      for(let v=0; v<size; v++) for(let j=0;j<2;j++){ const c = right-j, up = ((right+1)&2) === 0, r = up ? size-1-v : v;
+        if(!f[r][c] && i < bitsAll.length){ let bit = !!bitsAll[i++]; const inv = [(r+c)%2===0,r%2===0,c%3===0,(r+c)%3===0,(Math.floor(r/2)+Math.floor(c/3))%2===0,r*c%2+r*c%3===0,(r*c%2+r*c%3)%2===0,((r+c)%2+r*c%3)%2===0][mask]; g[r][c] = bit !== inv; } } }
+    // 형식 정보 (M = 00)
+    const d = (0<<3)|mask; let rem = d; for(let i=0;i<10;i++) rem = (rem<<1) ^ ((rem>>>9)*0x537); const fb = ((d<<10)|rem) ^ 0x5412;
+    const gb = i => !!((fb>>>i)&1);
+    for(let i=0;i<=5;i++) g[i][8] = gb(i); g[7][8] = gb(6); g[8][8] = gb(7); g[8][7] = gb(8); for(let i=9;i<15;i++) g[8][14-i] = gb(i);
+    for(let i=0;i<8;i++) g[8][size-1-i] = gb(i); for(let i=8;i<15;i++) g[size-15+i][8] = gb(i); g[size-8][8] = true;
+    return g;
+  };
+  const penalty = g => { let p = 0;
+    for(let t=0;t<2;t++){ for(let a=0;a<size;a++){ let run = 1; for(let b=1;b<size;b++){ const cur = t?g[b][a]:g[a][b], prev = t?g[b-1][a]:g[a][b-1]; if(cur===prev){ run++; if(run===5) p+=3; else if(run>5) p++; } else run = 1; } } }
+    for(let r=0;r<size-1;r++) for(let c=0;c<size-1;c++){ const v = g[r][c]; if(v===g[r][c+1]&&v===g[r+1][c]&&v===g[r+1][c+1]) p += 3; }
+    const pat = [1,0,1,1,1,0,1,0,0,0,0], pat2 = pat.slice().reverse();
+    const chk = (get) => { for(let a=0;a<size;a++) for(let b=0;b<=size-11;b++){ let m1 = true, m2 = true; for(let k=0;k<11;k++){ const v = get(a,b+k)?1:0; if(v!==pat[k]) m1 = false; if(v!==pat2[k]) m2 = false; if(!m1&&!m2) break; } if(m1) p += 40; if(m2) p += 40; } };
+    chk((a,b) => g[a][b]); chk((a,b) => g[b][a]);
+    let dark = 0; g.forEach(r => r.forEach(v => { if(v) dark++; })); p += Math.floor(Math.abs(dark*20 - size*size*10) / (size*size)) * 10 ; return p; };
+  let best = null, bp = 1e9; for(let k=0;k<8;k++){ const g = place(k), p = penalty(g); if(p < bp){ bp = p; best = g; } }
+  return best;
+}
+function qrSvgPath(text){ const g = qrMatrix(text), n = g.length; let d = ''; g.forEach((row,r) => row.forEach((v,c) => { if(v) d += `M${c} ${r}h1v1h-1z`; })); return {n, d}; }
+
 /* ---------- 다국어 (KO / EN / 中文 / 日本語) ---------- */
 const T = {
 ko:{touch:"화면을 터치해 주세요",touchShort:"터치",
@@ -364,7 +446,7 @@ ko:{touch:"화면을 터치해 주세요",touchShort:"터치",
  paperHead:"그 사람에게 전하고 싶은 한두마디를 남겨주세요",undo:"되돌리기",clearAll:"모두 지우기",doneWrite:"다 썼어요",
  sTitle:"6가지 핸드크림의 향을 맡아보고,<br>그 사람에게 전하고 싶은 향을 골라주세요",sSub:"향에 대해 더 자세히 알아보고 싶다면, 아래 ‘자세히 보기’를 눌러주세요",
  more:"자세히 보기",pick:"이 향으로 정할게요",picked:"이 향으로 정했어요",todo:"상세 내용을 준비하고 있어요.",
- delChar:"한 글자 지우기", unpick:"선택 해제",loadT:"접수증을 만들고 있어요",loadS:"편지를 정성껏 접수하는 중이에요. 잠시만 기다려 주세요", signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
+ delChar:"한 글자 지우기", rLead:"당신에게 전하고 싶은 향", qrCap:"QR을 찍으면 접수증을 PNG로 저장할 수 있어요", unpick:"선택 해제",loadM:["전하지 못한 마음을, 조심스레 접고 있어요", "그 사람에게 닿을 길을 찾고 있어요", "접수 도장을 꾹, 찍는 중이에요"], signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
  rTitle:"접수증",rStamp:"수령",rFoot:"전하지 못한 말을 대신 접수했습니다.<br>안내원에게 접수증을 보여주세요.",
  printing:"접수증이 출력되고 있어요. 안내원에게 전달해 주세요",count:"{n}초 뒤에 첫 화면으로 돌아갑니다",
  noprint:"미리보기 화면에서는 자동 인쇄가 막혀 있어요. HTML 파일을 브라우저에서 직접 열어 주세요."},
@@ -382,7 +464,7 @@ en:{touch:"Touch the screen to begin",touchShort:"Touch",
  paperHead:"Leave a word or two for them",undo:"Undo",clearAll:"Clear all",doneWrite:"Done writing",
  sTitle:"Smell the 6 hand creams,<br>then choose the scent you want to give them",sSub:"To learn more about a scent, tap ‘Details’ below",
  more:"Details",pick:"I'll choose this scent",picked:"Scent chosen",todo:"Details coming soon.",
- delChar:"Delete a character", unpick:"Deselect",loadT:"Preparing your receipt",loadS:"Your letter is being received. Just a moment.", signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
+ delChar:"Delete a character", rLead:"A scent to give you", qrCap:"Scan to save your receipt as a PNG", unpick:"Deselect",loadM:["Folding your unsent feelings with care", "Finding the way to reach them", "Pressing down the receipt stamp"], signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
  rTitle:"RECEIPT",rStamp:"Received",rFoot:"We have received the words you couldn't say.<br>Please show this receipt to the staff.",
  printing:"Your receipt is printing. Please hand it to the staff.",count:"Returning to the start screen in {n} seconds",
  noprint:"Auto print is blocked in this preview. Please open the HTML file directly in a browser."},
@@ -400,7 +482,7 @@ zh:{touch:"请触摸屏幕开始",touchShort:"触摸",
  paperHead:"请留下想对 TA 说的一两句话",undo:"撤销",clearAll:"全部清除",doneWrite:"写好了",
  sTitle:"闻一闻 6 款护手霜的香气,<br>选出想送给 TA 的香气",sSub:"想进一步了解香气,请点击下方“查看详情”",
  more:"查看详情",pick:"就选这个香气",picked:"已选择此香气",todo:"详情准备中。",
- delChar:"删除一个字", unpick:"取消选择",loadT:"正在制作受理单",loadS:"正在为你受理这封信,请稍候", signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
+ delChar:"删除一个字", rLead:"想送给你的香气", qrCap:"扫描二维码,即可将受理单保存为 PNG", unpick:"取消选择",loadM:["正在小心地折起那份没能说出口的心意", "正在寻找通往 TA 的路", "正在郑重盖上受理印章"], signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
  rTitle:"受理单",rStamp:"已领取",rFoot:"没能说出口的话,我们已代为受理。<br>请向工作人员出示此受理单。",
  printing:"受理单正在打印,请交给工作人员。",count:"{n} 秒后将返回首页",
  noprint:"预览画面中无法自动打印,请在浏览器中直接打开 HTML 文件。"},
@@ -418,7 +500,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  paperHead:"その人に伝えたい言葉を一言二言残してください",undo:"元に戻す",clearAll:"すべて消す",doneWrite:"書き終えました",
  sTitle:"6種類のハンドクリームの香りを試して、<br>その人に贈りたい香りを選んでください",sSub:"香りについて詳しく知りたい方は、下の「詳しく見る」をタップしてください",
  more:"詳しく見る",pick:"この香りに決める",picked:"この香りに決めました",todo:"詳細は準備中です。",
- delChar:"一文字消す", unpick:"選択を解除",loadT:"受付票を作成しています",loadS:"お手紙をお預かりしています。少々お待ちください", signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
+ delChar:"一文字消す", rLead:"あなたに贈りたい香り", qrCap:"QRを読み取ると、受付票をPNGで保存できます", unpick:"選択を解除",loadM:["言えなかった想いを、そっと折りたたんでいます", "あの人へ届く道を探しています", "受付印を、ぽんと押しています"], signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
  rTitle:"受付票",rStamp:"受取",rFoot:"伝えられなかった言葉をお預かりしました。<br>スタッフに受付票をお見せください。",
  printing:"受付票を印刷中です。スタッフにお渡しください。",count:"{n}秒後に最初の画面に戻ります",
  noprint:"プレビュー画面では自動印刷がブロックされています。HTMLファイルをブラウザで直接開いてください。"}
@@ -426,7 +508,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
 let lang = 'ko';
 
 const state = fresh();
-function fresh(){ return {to:[],toText:'',feeling:[],feelingText:'',wish:[],wishText:'',when:[],whenText:'',scent:null,letter:null,sign:null,no:null,date:null}; }
+function fresh(){ return {to:[],toText:'',feeling:[],feelingText:'',wish:[],wishText:'',when:[],whenText:'',scent:null,letter:null,sign:null,no:null,date:null,rid:null}; }
 let cur = 'home', busy = false, idleT;
 
 /* ---------- 화면 전환 (페이드 아웃 → 페이드 인, 문장도 뒤따라 페이드 인) ---------- */
@@ -480,16 +562,10 @@ function buildChips(){
   });
 }
 QS.forEach(sec => {
-  const key = sec.dataset.key, inp = $('.free', sec); sec._h = [''];
-  const apply = () => { state[key+'Text'] = inp.value.trim(); syncQ(sec); poke(); };
+  const key = sec.dataset.key, inp = $('.free', sec), wrap = inp.parentElement; sec._h = ['']; sec._wrap = wrap;
+  const apply = () => { state[key+'Text'] = inp.value.trim(); wrap.classList.toggle('has', inp.value.length > 0); syncQ(sec); poke(); };
   inp.addEventListener('input', () => { if(inp.value !== sec._h[sec._h.length-1]) sec._h.push(inp.value); apply(); });
   $('[data-uundo]', sec).addEventListener('click', () => { if(sec._h.length > 1){ sec._h.pop(); inp.value = sec._h[sec._h.length-1]; apply(); } });
-  $('[data-udel]', sec).addEventListener('click', () => {
-    const v = inp.value; let p = inp.selectionStart; if(p == null || p > v.length) p = v.length;
-    if(p <= 0) return;
-    inp.value = v.slice(0, p-1) + v.slice(p); inp.setSelectionRange(p-1, p-1);
-    sec._h.push(inp.value); apply();
-  });
 });
 
 /* ---------- 편지지 캔버스 (종이 레이어 + 잉크 레이어) ---------- */
@@ -520,8 +596,15 @@ function drawPaper(ctx, w, h, full, th){
     ctx.fillText(head, w/2, h*0.075);
     ctx.fillStyle = th.fg; ctx.textAlign = 'left';
     ctx.font = `400 ${w*0.036}px "South Amsterdam DEMO", Baskervville, Georgia, serif`;
-    ctx.fillText('TO', w*0.348, h*0.30);
-    ctx.beginPath(); ctx.moveTo(w*0.396, h*0.313); ctx.lineTo(w*0.61, h*0.313); ctx.stroke();
+    const toTxt = state.toText || (state.to.length ? T[lang].opts.to[state.to[0]] : '');
+    const toW = ctx.measureText('TO').width, gap = w*0.014;
+    ctx.font = `500 ${w*0.03}px ${SANS()}`; let tfs = w*0.03; const maxTw = w*0.62;
+    let tw = ctx.measureText(toTxt).width; if(tw > maxTw){ tfs *= maxTw/tw; ctx.font = `500 ${tfs}px ${SANS()}`; tw = maxTw; }
+    const lineL = Math.max(w*0.214, tw + w*0.03), gx = (w - (toW + gap + lineL))/2;
+    ctx.font = `400 ${w*0.036}px "South Amsterdam DEMO", Baskervville, Georgia, serif`;
+    ctx.fillText('TO', gx, h*0.30);
+    ctx.beginPath(); ctx.moveTo(gx+toW+gap, h*0.313); ctx.lineTo(gx+toW+gap+lineL, h*0.313); ctx.stroke();
+    if(toTxt){ ctx.font = `500 ${tfs}px ${SANS()}`; ctx.textAlign = 'center'; ctx.fillText(toTxt, gx+toW+gap+lineL/2, h*0.306); ctx.textAlign = 'left'; }
   }
   LINES.forEach(y => { ctx.beginPath(); ctx.moveTo(w*0.08, h*y); ctx.lineTo(w*0.926, h*y); ctx.stroke(); });
   if(full){
@@ -601,6 +684,7 @@ const SCENTS = [
   {id:'berry', ko:'베리베이 오', en:'', no:'01', scene:'', bg:'linear-gradient(160deg,#c7d3ea,#e9d3dc)', lines:null, meta:[], notes:null},
   {id:'blanc', ko:'블랑 르 누아', en:'', no:'02', scene:'', bg:'linear-gradient(160deg,#dfe6ea,#c9d2dc)', lines:null, meta:[], notes:null},
   {id:'ecrin', ko:'에끄랑', en:'ECRIN', no:'03', scene:'101', img:IMG_ECRIN,
+   short:L4('복숭아 과즙을 머금은 듯 달콤한 프루티 플로럴','A fruity floral, sweet as if soaked in peach juice','仿佛浸满蜜桃果汁的香甜果香花香','桃の果汁を含んだような、甘いフルーティフローラル'),
    lines:{
     ko:['소녀가 생일 케이크 위에 꽂아 둔 플라밍고 깃털 한 가닥','복숭아 과즙을 머금은 듯 달콤한 프루티 플로럴','살구와 자몽의 산뜻한 첫인상 위로, 발그레 익은 복숭아와 로즈가 피어나고','샌달우드와 머스크가 보송한 온기로 포근하게 남는','새로운 나날들을 함께할 아이에게,','그 설레는 하루를 건넵니다'],
     en:['A single flamingo feather, left by a girl on top of her birthday cake','A fruity floral, sweet as if soaked in peach juice','Over a fresh opening of apricot and grapefruit,','a blushing peach and rose unfold','Sandalwood and musk linger in a soft, downy warmth','To the child who will share the days to come, we hand over this fluttering day'],
@@ -697,34 +781,37 @@ function nextNo(){
   n++; try{ localStorage.setItem('gh_no', n); }catch(e){}
   const d = new Date(); return String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(n).padStart(3,'0');
 }
-function item(en, arr, text){
-  const main = arr.length ? arr.join(' · ') : (text || '-');
-  const sub = arr.length && text ? `<small>${esc(text)}</small>` : '';
-  return `<div class="it"><em>${en}</em><div>${esc(main)}${sub}</div></div>`;
-}
-const scentLabel = s => s.en ? `${s.ko} (${s.en})` : s.ko;
+const LBL = {to:'TO', feeling:'SUBJECT', wish:'WISH', when:'SEND DATE'};   // 접수증·질문 화면 공통 라벨
+const RECEIPT_URL_BASE = 'https://gift-hotel.example/r/';                    // TODO: 접수증 PNG가 올라갈 실제 주소로 교체
+const scentName = s => `No.${s.no} ${s.ko}`;
+function qrSvg(url){ const {n, d} = qrSvgPath(url); return `<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/><path d="${d}" fill="#141E33"/></svg>`; }
 function buildReceipt(again){
   if(!again || !state.letter){ state.letter = exportLetter(); state.sign = exportSign(); }
   const tt = T[lang], pad = n => String(n).padStart(2,'0');
-  if(!state.no){ state.no = nextNo(); const d = new Date(); state.date = `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}  ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-  const names = key => state[key].map(i => tt.opts[key][i]);
+  if(!state.no){
+    const d = new Date(), hm = pad(d.getHours()) + pad(d.getMinutes());
+    state.no = 'no. ' + hm; state.date = `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
+    state.rid = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${hm}-${Math.random().toString(36).slice(2,6)}`;
+  }
+  const val = key => [...state[key].map(i => tt.opts[key][i]), ...(state[key+'Text'] ? [state[key+'Text']] : [])].join(' · ') || '-';
+  const row = (k, v) => `<div class="it"><em>${k}</em><span>${esc(v)}</span></div>`;
+  const sc = state.scent ? sById(state.scent) : null;
   const logo = $('#logoTpl').innerHTML.replace('class="logo"','class="rlogo"');
-  $('#receipt').innerHTML = `
+  const scentHtml = sc ? `<div class="dash"></div><div class="rscent"><div class="l"><div class="cs">card stamp</div><div class="lead">${tt.rLead}</div><div class="nm">${esc(scentName(sc))}</div>${pk(sc.short) ? `<div class="ds">${esc(pk(sc.short))}</div>` : ''}</div><div class="st" style="${sc.img ? `background-image:url(${sc.img})` : `background:${sc.bg}`}"></div></div>` : '';
+  $('#receipt').innerHTML = `<div class="sheet">
     ${logo}
     <div class="rt">POST REQUEST</div><div class="rk">${tt.rTitle}</div>
-    <div class="meta"><span>No. ${state.no}</span><span>${state.date}</span></div>
-    <div class="items">
-      ${item('TO', names('to'), state.toText)}
-      ${item('Feeling', names('feeling'), state.feelingText)}
-      ${item('Wish 2027', names('wish'), state.wishText)}
-      ${item('When', names('when'), state.whenText)}
-      ${item('Scent', state.scent ? [scentLabel(sById(state.scent))] : [], '')}
-    </div>
-    <div class="lab">Letter</div>
-    <div class="letter"><img src="${state.letter}" alt=""></div>
-    <div class="sg"><div class="lab">Signature</div><div class="box"><img src="${state.sign}" alt=""></div></div>
-    <div class="foot"><div class="stamp">${tt.rStamp}<small>Claimed</small></div>
-      <p><b>THE GIFT HOTEL</b><br>${tt.rFoot}</p></div>`;
+    <div class="dash g"></div>
+    <div class="rows">${row(LBL.to, val('to'))}${row(LBL.feeling, val('feeling'))}${row(LBL.wish, val('wish'))}${row(LBL.when, val('when'))}</div>
+    <div class="dash"></div>
+    <div class="rletter"><img src="${state.letter}" alt=""></div>
+    ${scentHtml}
+    <div class="dash"></div>
+    <div class="rows">${row('RECEIPT NO.', state.no)}${row('DATE', state.date)}${row('RECEIVED BY', 'LUVFUME')}</div>
+    <div class="sgl">SIGNATURE</div><div class="sgi"><img src="${state.sign}" alt=""></div>
+    <div class="rfoot">${tt.rFoot}</div>
+    <div class="rqr">${qrSvg(RECEIPT_URL_BASE + state.rid)}<p>${tt.qrCap}</p></div>
+  </div>`;
 }
 function fitReceipt(){
   const wrap = $('.rv-wrap'), rv = $('#rv'), rw = 100*96/25.4;
@@ -736,12 +823,16 @@ window.addEventListener('resize', () => { if(cur==='letter') layoutPaper(); if(c
 const LOAD_MS = 12000; let loadRaf = 0;
 function startLoading(){
   cancelAnimationFrame(loadRaf);
-  const fill = $('#ldFill'), paper = $('#ldPaper'), bar = $('.ld-bar'), t0 = performance.now();
+  const fill = $('#ldFill'), paper = $('#ldPaper'), bar = $('.ld-bar'), msg = $('#ldMsg'), t0 = performance.now();
+  let mi = -1;
+  const show = i => { const first = mi < 0; mi = i; msg.classList.add('out'); setTimeout(() => { if(cur !== 'loading') return; msg.textContent = T[lang].loadM[i]; msg.classList.remove('out'); }, first ? 350 : 650); };
+  mi = 0; msg.classList.remove('out'); msg.textContent = T[lang].loadM[0];   // 첫 멘트는 화면과 함께 바로
   const ease = p => p < .7 ? p/.7*.55 : p < .9 ? .55 + (p-.7)/.2*.3 : .85 + (p-.9)/.1*.15;   // 끝에서 천천히
   const tick = now => {
     if(cur !== 'loading') return;
     const p = Math.min(1, (now - t0)/LOAD_MS), x = ease(p) * bar.clientWidth;
     fill.style.width = x + 'px'; paper.style.left = x + 'px';
+    const ni = Math.min(2, Math.floor(p*3)); if(ni !== mi) show(ni);
     if(p < 1) loadRaf = requestAnimationFrame(tick); else go('receipt');
   };
   fill.style.width = '0'; paper.style.left = '0';
@@ -766,7 +857,7 @@ function reset(){
   cancelAnimationFrame(loadRaf); clearInterval(countT); clearTimeout(printT);
   Object.assign(state, fresh()); strokes = []; sigList = [];
   arches.classList.remove('has'); $$('.arch', arches).forEach(a => a.classList.remove('sel')); $('#scentNext').disabled = true; closeDetail();
-  $$('.free').forEach(i => i.value = ''); QS.forEach(sec => { sec._h = ['']; });
+  $$('.free').forEach(i => i.value = ''); QS.forEach(sec => { sec._h = ['']; sec._wrap.classList.remove('has'); });
   lang = 'ko'; applyLang();
   $('#letterNext').disabled = true; $('#finish').disabled = true;
   go('home');
