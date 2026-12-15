@@ -153,8 +153,9 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 /* scent detail overlay */
 .overlay{position:fixed;inset:0;z-index:20;background:#fff;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s;overflow:hidden}
 .overlay.on{opacity:1;visibility:visible;transition:opacity .7s ease}
-.d-bg{position:absolute;inset:0;background-size:cover;background-position:62% 50%}
-.d-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.2) 42%,rgba(255,255,255,0) 62%)}
+.d-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
+/* 상세 화면은 이미지(png)에 글자가 들어가므로 텍스트·선택 버튼·흰 그라데이션을 숨깁니다 (데이터는 그대로 남아 있음) */
+#dLeft,#dRight,.d-actions{display:none!important}
 .d-left{position:absolute;left:5vw;top:5vh;bottom:11vh;width:min(54vw,640px);display:flex;flex-direction:column;color:var(--navy);overflow:hidden}
 .d-left svg.stamp{width:calc(clamp(120px,min(15vw,26vh),230px)*var(--k,1));height:auto;flex:none}
 .d-name{font-family:var(--disp);font-size:calc(clamp(30px,min(5vw,8vh),64px)*var(--k,1));letter-spacing:.04em;line-height:1.02;margin:calc(2.2vh*var(--k,1)) 0 calc(2.4vh*var(--k,1));flex:none}
@@ -786,7 +787,7 @@ const arches = $('#arches');
 SCENTS.forEach(s => {
   const col = document.createElement('div'); col.className = 'acol';
   const art = `background-image:${bgFor(s,'select')}`;
-  col.innerHTML = `<div class="arch" data-id="${s.id}"><div class="art" style="${art}"></div><div class="aname${s.en ? '' : ' ko'}">${esc(s.en || s.ko)}</div><div class="abrand">LUVFUME</div><div class="tick">✓</div></div><button class="more" data-more="${s.id}" type="button"></button>`;
+  col.innerHTML = `<div class="arch" data-id="${s.id}"><div class="art" style="${art}"></div><div class="tick">✓</div></div><button class="more" data-more="${s.id}" type="button"></button>`;
   arches.appendChild(col);
 });
 function pickScent(id){
