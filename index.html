@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="POST OFFICE">
 <meta name="theme-color" content="#141E33">
-<link rel="manifest" href='data:application/manifest+json,{"name":"THE GIFT HOTEL : POST OFFICE","short_name":"POST OFFICE","display":"fullscreen","orientation":"landscape","background_color":"#ffffff","theme_color":"#141E33","start_url":"."}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"THE GIFT HOTEL : POST OFFICE","short_name":"POST OFFICE","display":"fullscreen","orientation":"landscape","background_color":"#141E33","theme_color":"#141E33","start_url":"."}'>
 <title>THE GIFT HOTEL : POST OFFICE</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Nanum+Pen+Script&family=Caveat:wght@500;600&family=Ma+Shan+Zheng&family=Yomogi&display=swap">
@@ -276,10 +276,9 @@ body.l-ja .exsheet{--hw:Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.
 #receipt .rlogo path[stroke]{stroke:#141E33;fill:none}
 </style>
 </head>
-<body>
+<body class="dk">
 <div class="ctrl" id="ctrl">
   <span class="langs"><button data-lang="ko" class="on">한국어</button><button data-lang="en">EN</button><button data-lang="zh">中文</button><button data-lang="ja">日本語</button></span>
-  <button class="tg" id="themeBtn" aria-label="dark mode"><svg viewBox="0 0 24 24" id="themeIcon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   <button class="tg hp" id="helpBtn" aria-label="help"><span>?</span></button>
 </div>
 <div class="help" id="help"><div class="hbox"><p data-t="helpMsg"></p><button class="btn solid" id="helpOk" data-t="ok"></button></div></div>
@@ -841,70 +840,308 @@ function exportSign(){
 }
 
 
-/* ---------- 예시 편지 (입력값으로 템플릿 채우기) ---------- */
-const lcs = t => /^(Christmas|New)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
-/* 직접 입력(칩을 고르지 않고 쓴 글)일 때와 칩을 골랐을 때 문장이 어색하지 않도록 따로 처리합니다 */
-const SAL = {
- ko:['가족에게,','오래된 친구에게,','연인에게,','동료, 선후배에게,','오랜만에 떠오른 당신에게,','나 자신에게,'],
- en:['Dear family,','Dear old friend,','Dear love,','Dear colleague,','Dear you,','Dear me,'],
- zh:['亲爱的家人:','亲爱的老朋友:','亲爱的:','亲爱的同事:','亲爱的你:','亲爱的我:'],
- ja:['家族へ、','古い友人へ、','あなたへ、','同僚へ、','あなたへ、','自分へ、']};
-const SALF = {ko:t => t+'에게,', en:t => 'Dear '+t+',', zh:t => '亲爱的'+t+':', ja:t => t+'へ、'};
-const AT = {
- ko:['오늘 밤','이번 주말','크리스마스','새해 첫날','생일이나 기념일','평범한 어느 날'],
- en:['tonight','this weekend','on Christmas','on New Year’s Day','on a birthday or anniversary','on an ordinary day'],
- zh:null, ja:null};
-const ATF = {ko:t => t.replace(/에$/,''), en:t => 'around '+t, zh:t => t, ja:t => t};
-const QT = {ko:['「','」'], en:['“','”'], zh:['「','」'], ja:['「','」']};
-const WISH = {
- ko:{suf:' 좋겠어요.', fr:w => '2027년의 바람은 「'+w+'」예요.'},
- en:{suf:'.', fr:w => 'In 2027, my one wish for you: “'+w+'”.'},
- zh:{suf:'。', fr:w => '2027年,我的心愿是「'+w+'」。'},
- ja:{suf:'。', fr:w => '2027年の願いは「'+w+'」です。'}};
-const EX = {
- ko:[
-  v => [v.sal,'',v.at+'에, 이 편지가 닿을 때쯤이면','그동안 말로 다 하지 못했지만','늘 마음 한켠에 두고 있었어요.',v.fq+', 그 한마디를 오늘은 꼭 전하고 싶었어요.',v.W('2027년에는 ')],
-  v => [v.sal,'',v.at+'에, 문득 이 말을 건네고 싶었어요.','잘하고 있다는 말, 꼭 해주고 싶어서요.',v.ffree ? v.fq+', 그 마음을 가득 담아 보내요.' : v.fe+'의 마음을 가득 담아 보내요.',v.W('2027년의 당신은 ','2027년의 당신에게 바라는 건 「'+v.wi+'」예요.'),'언제나 곁에서 응원할게요.'],
-  v => [v.sal,'',v.at+'에 문득 생각이 나서 몇 자 적어요.','잘 지내고 있나요?',v.fq+', 이 말이 하고 싶었어요.',v.W('2027년에는 '),'천천히, 건강하게 만나요.'],
-  v => [v.sal,'','전하지 못한 말이 오래 남아 있었어요.',v.fq+', 이 마음 하나만큼은',v.at+'에 꼭 전하고 싶었어요.',v.W('2027년에는 '),'그 바람을 담아 이 편지를 보내요.'],
-  v => [v.sal,'',v.at+'에, 쓰고 싶은 말이 하나 생겼어요.',v.fq,'이 한마디, 꼭 전하고 싶었어요.',v.W('2027년에는 '),'그 마음 그대로 보낼게요.']
- ],
- en:[
-  v => [v.sal,'','I wanted this to find you '+v.at+'.','I have not always said it out loud,','but you are always in a corner of my heart.','What I wanted to say today: '+v.fq+'.',v.W('In 2027, I hope you ')],
-  v => [v.sal,'','I wanted to tell you '+v.at+':','you are doing better than you think.',v.ffree ? 'With all my heart — '+v.fq+' — I send this.' : 'With all my '+v.fe+', I send this.',v.W('In 2027, I hope you '),'I will be cheering you on.'],
-  v => [v.sal,'','You crossed my mind '+v.at+',','so I am writing a few lines.','How have you been?',v.ffree ? 'Just this: '+v.fq+'. That is all.' : 'Just '+v.fe+'. That is all.',v.W('In 2027, I hope you ')],
-  v => [v.sal,'','Some words stayed unsaid for a long time.','This one feeling: '+v.fq+'.','I wanted to give it to you '+v.at+'.',v.W('In 2027, I hope you '),'I send this letter with that wish.'],
-  v => [v.sal,'','I wanted to write to you '+v.at+'.','There is one thing I want to say:',v.fq,'I hope it finds you well.',v.W('In 2027, I hope you '),'Sending it just as it is.']
- ],
- zh:[
-  v => [v.sal,'',v.at+',当这封信送到你手中时','虽然一直没能好好说出口,','但你始终在我心里。','今天想对你说的是:'+v.fq+'。',v.W('希望你在2027年')],
-  v => [v.sal,'',v.at+',忽然很想对你说:','你做得很好,真的。',v.ffree ? '带着'+v.fq+'这份心意寄给你。' : '带着满满的'+v.fe+'寄给你。',v.W('希望你在2027年'),'我会一直在身边为你加油。'],
-  v => [v.sal,'',v.at+',忽然想起了你,','便写下这几行字。','最近还好吗?','想对你说的只有:'+v.fq+'。',v.W('希望你在2027年')],
-  v => [v.sal,'','有些话,放在心里很久了。','这份心情——'+v.fq+'。','想在'+v.at+'亲口告诉你。',v.W('希望你在2027年'),'带着这份心愿,把信寄给你。'],
-  v => [v.sal,'',v.at+',忽然想给你写几句话。','有一句话,想亲口告诉你:',v.fq,'希望它能好好送到你心里。',v.W('希望你在2027年'),'就这样,把信寄给你。']
- ],
- ja:[
-  v => [v.sal,'',v.at+'、この手紙が届く頃には','なかなか言葉にできなかったけれど、','ずっと心の片隅に置いていました。','今日は「'+v.fe+'」を伝えたくて。',v.W('2027年は、')],
-  v => [v.sal,'',v.at+'、ふと伝えたくなりました。','よくやっているよ、って。',v.ffree ? v.fq+'の気持ちを込めて送ります。' : v.fe+'の気持ちを込めて送ります。',v.W('2027年は、'),'いつでも応援しています。'],
-  v => [v.sal,'',v.at+'、ふと思い出して書いています。','元気にしていますか?','「'+v.fe+'」、それだけ伝えたくて。',v.W('2027年は、')],
-  v => [v.sal,'','言えなかった言葉が、ずっと残っていました。','「'+v.fe+'」、この気持ちだけは',v.at+'、必ず伝えたいと思いました。',v.W('2027年は、'),'その願いを込めて、この手紙を送ります。'],
-  v => [v.sal,'',v.at+'、ふと手紙を書きたくなりました。','伝えたい言葉がひとつあります。','「'+v.fe+'」','この一言を、どうしても届けたくて。',v.W('2027年は、'),'この気持ちのまま、送ります。']
- ]
+/* ---------- 예시 편지 (엑셀 "편지문구_템플릿.xlsx"의 문장을 그대로 사용) ----------
+   줄 순서: TO → (빈 줄) → SEND DATE → SUBJECT → WISH → 향 소개 2줄 → From. + 서명
+   각 칩은 첫 번째로 고른 것만 쓰고, WISH만 최대 2개를 이어 붙입니다. {} 자리에 손님이 직접 쓴 글이 들어갑니다. */
+const LT = {
+"TO": {
+"ko": [
+"가족에게,",
+"오래된 친구에게,",
+"연인에게,",
+"동료, 선후배에게,",
+"오랜만에 떠오른 당신에게,",
+"나 자신에게,"
+],
+"en": [
+"Dear family,",
+"Dear old friend,",
+"Dear love,",
+"Dear colleague,",
+"Dear you,",
+"Dear me,"
+],
+"zh": [
+"亲爱的家人:",
+"亲爱的老朋友:",
+"亲爱的:",
+"亲爱的同事:",
+"亲爱的你:",
+"亲爱的我:"
+],
+"ja": [
+"家族へ、",
+"古い友人へ、",
+"大切なあなたへ、",
+"同僚へ、",
+"あなたへ、",
+"自分へ、"
+]
+},
+"TOF": {
+"ko": "{}에게,",
+"en": "Dear {},",
+"zh": "亲爱的{}:",
+"ja": "{}へ、"
+},
+"SD": {
+"ko": [
+"오늘 밤에 이 편지가 도착했으면 좋겠네요.",
+"이번 주말에 이 편지가 도착했으면 좋겠네요.",
+"이 편지가 닿을 때쯤이면, 크리스마스겠죠?",
+"이 편지가 닿을 때쯤이면, 새해가 시작될 때겠죠?",
+"당신의 생일에 이 편지가 도착하길 바라요.",
+"평범한 어느 날에 문득 이 편지가 당신에게 가길 바라요."
+],
+"en": [
+"I hope this letter reaches you tonight.",
+"I hope this letter reaches you this weekend.",
+"By the time this letter reaches you, it will be Christmas, won't it?",
+"By the time this letter reaches you, a new year will have begun, won't it?",
+"I hope this letter reaches you on your birthday.",
+"I hope this letter finds its way to you, out of the blue, on an ordinary day."
+],
+"zh": [
+"希望这封信能在今晚送到你手中。",
+"希望这封信能在这个周末送到你手中。",
+"这封信送到你手中的时候,大概是圣诞节了吧?",
+"这封信送到你手中的时候,应该已经是新年伊始了吧?",
+"希望这封信能在你生日那天送到你手中。",
+"希望在某个平凡的日子里,这封信会忽然来到你身边。"
+],
+"ja": [
+"今夜、この手紙が届くといいな。",
+"今週末に、この手紙が届くといいな。",
+"この手紙が届く頃には、クリスマスでしょうか。",
+"この手紙が届く頃には、新しい年が始まっているでしょうか。",
+"あなたの誕生日に、この手紙が届きますように。",
+"何でもない日に、ふとこの手紙があなたのもとへ届きますように。"
+]
+},
+"SDF": {
+"ko": "이 편지가 닿을 때쯤이면, {} 날이겠죠?",
+"en": "By the time this letter reaches you, it will be {}, won't it?",
+"zh": "这封信送到你手中的时候,大概是{}那天吧?",
+"ja": "この手紙が届く頃には、{}の日でしょうか。"
+},
+"SJ": {
+"ko": [
+"그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 고맙다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 늘 마음속으로 응원하고 있다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 진심으로 축하한다는 말을 꼭 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 늘 잘 지내는지 궁금했다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 미안하다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 보고 싶다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 고생 많았다고, 괜찮다고 꼭 말해주고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 사랑한다는 말을 전하고 싶었어요."
+],
+"en": [
+"Though I could never say it fully out loud, I wanted to tell you the thank-you I have always kept in a corner of my heart.",
+"Though I could never say it fully out loud, I wanted to tell you that I have always been quietly cheering you on.",
+"Though I could never say it fully out loud, I truly wanted to tell you, from my heart, congratulations.",
+"Though I could never say it fully out loud, I wanted to tell you that I have always wondered how you are doing.",
+"Though I could never say it fully out loud, I wanted to tell you the apology I have always kept in a corner of my heart.",
+"Though I could never say it fully out loud, I wanted to tell you how much I have been missing you.",
+"Though I could never say it fully out loud, I wanted to tell you that you have done so well, and that it is okay.",
+"Though I could never say it fully out loud, I wanted to tell you the love I have always kept in a corner of my heart."
+],
+"zh": [
+"虽然一直没能好好说出口,但我始终把一句谢谢放在心里,想对你说。",
+"虽然一直没能好好说出口,但我想告诉你,我始终在心里默默为你加油。",
+"虽然一直没能好好说出口,但我真心想对你说一声恭喜。",
+"虽然一直没能好好说出口,但我想告诉你,我一直很想知道你过得好不好。",
+"虽然一直没能好好说出口,但我想对你说那句一直放在心里的对不起。",
+"虽然一直没能好好说出口,但我想告诉你,我一直很想念你。",
+"虽然一直没能好好说出口,但我想对你说,辛苦了,没关系的。",
+"虽然一直没能好好说出口,但我想对你说那句一直放在心里的我爱你。"
+],
+"ja": [
+"今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「ありがとう」を伝えたくて。",
+"今まで言葉にできなかったけれど、ずっと心の中で応援していると伝えたくて。",
+"今まで言葉にできなかったけれど、心から「おめでとう」と、どうしても伝えたくて。",
+"今まで言葉にできなかったけれど、ずっと元気にしているか気になっていたと伝えたくて。",
+"今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「ごめんね」を伝えたくて。",
+"今まで言葉にできなかったけれど、ずっと心の片隅にあった「会いたい」を伝えたくて。",
+"今まで言葉にできなかったけれど、「お疲れさま、大丈夫だよ」と伝えたくて。",
+"今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「大好きだよ」を伝えたくて。"
+]
+},
+"SJF": {
+"ko": "그동안 말로 다 하지 못했지만, 늘 「{}」라는 말을 전하고 싶었어요.",
+"en": "Though I could never say it fully out loud, I always wanted to tell you: “{}”",
+"zh": "虽然一直没能好好说出口,但我始终想对你说:「{}」",
+"ja": "今まで言葉にできなかったけれど、ずっと「{}」と伝えたくて。"
+},
+"WC": {
+"ko": [
+"푹 쉬고",
+"환하게 웃고",
+"당당하고",
+"건강하고"
+],
+"en": [
+"get plenty of rest",
+"smile brightly",
+"stand tall",
+"stay healthy"
+],
+"zh": [
+"好好休息",
+"笑得灿烂",
+"活得堂堂正正",
+"身体健康"
+],
+"ja": [
+"ゆっくり休めて",
+"明るく笑えて",
+"堂々としていられて",
+"健康でいられて"
+]
+},
+"WF": {
+"ko": [
+"푹 쉬었으면",
+"환하게 웃었으면",
+"당당했으면",
+"건강했으면"
+],
+"en": [
+"get plenty of rest",
+"smile brightly",
+"stand tall",
+"stay healthy"
+],
+"zh": [
+"好好休息",
+"笑得灿烂",
+"活得堂堂正正",
+"身体健康"
+],
+"ja": [
+"ゆっくり休めますように",
+"明るく笑えますように",
+"堂々としていられますように",
+"健康でいられますように"
+]
+},
+"WT": {
+"ko": {
+"one": "2027년에는 {A} 좋겠어요.",
+"two": "2027년에는 {A}, {B} 좋겠어요.",
+"free": "2027년에는 {} 좋겠어요."
+},
+"en": {
+"one": "In 2027, I hope you {A}.",
+"two": "In 2027, I hope you {A} and {B}.",
+"free": "In 2027, I hope you {}."
+},
+"zh": {
+"one": "希望你在2027年{A}。",
+"two": "希望你在2027年{A},{B}。",
+"free": "希望你在2027年{}。"
+},
+"ja": {
+"one": "2027年は、{A}。",
+"two": "2027年は、{A}、{B}。",
+"free": "2027年は、{}。"
+}
+},
+"SCF": {
+"ko": "같이 보내드리는 향은 당신을 생각하면서 골랐어요.",
+"en": "I chose the scent I am sending along while thinking of you.",
+"zh": "随信附上的香气,是我想着你挑选的。",
+"ja": "一緒に贈る香りは、あなたのことを思いながら選びました。"
+},
+"SCT": {
+"ko": "그리고 이 향은 ‘{desc}’ 향이래요.",
+"en": "And they say this scent is “{desc}.”",
+"zh": "听说这款香气是「{desc}」。",
+"ja": "そしてこの香りは、「{desc}」なんですって。"
+},
+"SCD": {
+"berry": {
+"ko": "갓 수확한 블랙커런트 꽃봉오리가 월계수 잎을 감싼 듯한",
+"en": "freshly picked blackcurrant buds wrapped in bay leaves",
+"zh": "刚采摘的黑加仑花蕾缠绕着月桂叶",
+"ja": "摘みたてのカシスのつぼみが月桂樹の葉に寄り添うような"
+},
+"ecrin": {
+"ko": "복숭아 과즙을 머금은 듯 달콤한 프루티 플로럴",
+"en": "a sweet fruity floral, as if soaked in peach juice",
+"zh": "仿佛浸满蜜桃果汁的香甜果香花香",
+"ja": "桃の果汁を含んだような甘いフルーティフローラル"
+},
+"fleur": {
+"ko": "토끼 귀에 장난스럽게 묶어둔 튤립 부케 같은",
+"en": "a tulip bouquet playfully tied to a rabbit's ears",
+"zh": "俏皮地系在兔耳朵上的郁金香花束",
+"ja": "うさぎの耳にいたずらっぽく結んだチューリップブーケのような"
+},
+"blanc": {
+"ko": "빨랫줄에 널어둔 구름처럼 맑고 보송한 화이트 플로럴 머스크",
+"en": "a clear, downy white floral musk, like a cloud hung out on the clothesline",
+"zh": "如同晾在绳上的云朵般清澈蓬松的白花麝香",
+"ja": "物干しに干した雲のように澄んでふんわりしたホワイトフローラルムスク"
+},
+"rose": {
+"ko": "안개비 내린 밤, 고고한 장미를 골라 담은 로즈 플로럴",
+"en": "a rose floral gathered from the noblest rose on a misty, rainy night",
+"zh": "细雨轻雾的夜晚里,精心挑选出高傲玫瑰的玫瑰花香",
+"ja": "霧雨の夜に、気高いバラを選び取ったローズフローラル"
+},
+"prota": {
+"ko": "빛과 어둠 사이, 몽롱함이 맴도는 스파이시 우디",
+"en": "a hazy spicy woody scent drifting between light and dark",
+"zh": "光与暗之间,朦胧萦绕的辛辣木质香",
+"ja": "光と闇のあいだにまどろみが漂うスパイシーウッディ"
+}
+}
 };
-const FEEL_TPL = [0,1,0,2,3,3,1,0];   // 감정 칩(고마움…애정) → 템플릿 번호, 직접 입력이면 4번
+const fill = (s, x) => s.replace('{}', x);
+/* 긴 문장은 편지지 줄에 맞게 쉼표·띄어쓰기 근처에서 나눕니다 */
+const WRAP = {ko:27, en:46, zh:23, ja:25};
+function wrapLine(t, max, L, inside){
+  if(t.length <= max) return [t];
+  const mid = t.length / 2, sp = L === 'ko' || L === 'en';
+  let depth = 0, best = -1, bs = 1e9;
+  for(let i = 1; i < t.length; i++){
+    const c = t[i-1];
+    if(/[「『“‘]/.test(c)) depth++; else if(/[」』”’]/.test(c)) depth--;
+    if(depth > 0 && !inside) continue;
+    const punct = /[,，、。:;」』”’]/.test(c), space = sp && t[i] === ' ' && c !== ' ';
+    if(!punct && !space) continue;
+    const at = i, sc = Math.abs(at - mid) * (punct ? .6 : 1);
+    if(sc < bs){ bs = sc; best = at; }
+  }
+  if(best < 0 || best < t.length * .2 || best > t.length * .8) return (!inside && t.length > max) ? wrapLine(t, max, L, true) : [t];   // 따옴표 밖에서 나눌 곳이 없으면 따옴표 안에서, 그래도 없으면 글자 크기로 맞춥니다
+  return wrapLine(t.slice(0, best).trim(), max, L).concat(wrapLine(t.slice(best).trim(), max, L));
+}
 function letterLines(L, st){
-  const o = T[L].opts, q = QT[L];
-  const get = k => st[k] && st[k].length ? {i:st[k][0], t:o[k][st[k][0]], free:false} : {i:-1, t:((st[k+'Text'])||'').trim(), free:true};
-  const to = get('to'), fe = get('feeling'), wi = get('wish'), wh = get('when');
-  const v = {};
-  v.sal = !to.free ? SAL[L][to.i] : (to.t ? SALF[L](to.t) : SAL[L][4]);
-  v.at = !wh.free ? (AT[L] ? AT[L][wh.i] : wh.t) : (wh.t ? ATF[L](wh.t) : (AT[L] ? AT[L][5] : o.when[5]));
-  v.ffree = fe.free; v.fe = fe.free ? fe.t : (L === 'en' ? lcs(fe.t) : fe.t);
-  v.fq = fe.free ? q[0] + fe.t + q[1] : v.fe;
-  v.wfree = wi.free; v.wi = L === 'en' && !wi.free ? lcs(wi.t) : wi.t;
-  v.W = (pre, fr) => v.wfree ? (fr || WISH[L].fr(v.wi)) : pre + v.wi + WISH[L].suf;
-  const ti = fe.free ? 4 : FEEL_TPL[fe.i];
-  return {ti, lines: EX[L][ti](v)};
+  const o = T[L].opts;
+  const pick = (k, n) => (st[k] || []).filter(i => i >= 0 && i < n);
+  const free = k => ((st[k + 'Text']) || '').trim();
+  const out = [];
+  /* TO */
+  const to = pick('to', 6)[0], toT = free('to');
+  out.push(to != null ? LT.TO[L][to] : (toT ? fill(LT.TOF[L], toT) : LT.TO[L][4]));
+  out.push('');
+  /* SEND DATE */
+  const sd = pick('when', 6)[0], sdT = free('when');
+  out.push(sd != null ? LT.SD[L][sd] : (sdT ? fill(LT.SDF[L], sdT) : LT.SD[L][5]));
+  /* SUBJECT */
+  const sj = pick('feeling', 8)[0], sjT = free('feeling');
+  out.push(sj != null ? LT.SJ[L][sj] : (sjT ? fill(LT.SJF[L], sjT) : LT.SJ[L][3]));
+  /* WISH (최대 2개) */
+  const wi = pick('wish', 4).slice(0, 2), wiT = free('wish'), wt = LT.WT[L];
+  if(wi.length === 2) out.push(wt.two.replace('{A}', LT.WC[L][wi[0]]).replace('{B}', LT.WF[L][wi[1]]));
+  else if(wi.length === 1) out.push(wt.one.replace('{A}', LT.WF[L][wi[0]]));
+  else if(wiT) out.push(fill(wt.free, wiT));
+  /* 향 소개 2줄 */
+  const sc = st.scent && LT.SCD[st.scent];
+  if(sc){ out.push(LT.SCF[L]); out.push(LT.SCT[L].replace('{desc}', sc[L])); }
+  const lines = [];
+  out.forEach(t => { if(t === '') lines.push(''); else wrapLine(t, WRAP[L], L).forEach(x => lines.push(x)); });
+  return {lines};
 }
 window.__letterLines = letterLines;
 function buildExample(){
@@ -1110,12 +1347,6 @@ function applyLang(){
   if(cur === 'example'){ if(sendState === 0){ buildExample(); } else $('#countTxt').textContent = countText(); }
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lang = b.dataset.lang; applyLang(); poke(); }));
-const MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-$('#themeBtn').addEventListener('click', e => {
-  e.stopPropagation(); document.body.classList.toggle('dk');
-  $('#themeIcon').innerHTML = isDark() ? SUN : MOON;
-  if(cur === 'sign') redrawSig(); poke();
-});
 $('#helpBtn').addEventListener('click', e => { e.stopPropagation(); $('#help').classList.add('on'); });
 $('#helpOk').addEventListener('click', () => $('#help').classList.remove('on'));
 $('#help').addEventListener('click', e => { if(e.target.id === 'help') $('#help').classList.remove('on'); });
