@@ -175,7 +175,9 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 .d-left img.stamp,.d-left svg.stamp{width:calc(clamp(96px,min(11vw,calc(19*var(--vh))),170px)*var(--k,1));height:auto;flex:none}
 .d-name{font-family:var(--disp);font-size:calc(clamp(26px,min(4.2vw,calc(6.6*var(--vh))),54px)*var(--k,1));letter-spacing:.04em;line-height:1.02;margin:calc(calc(1.8*var(--vh))*var(--k,1)) 0 calc(calc(2.4*var(--vh))*var(--k,1));flex:none}
 .d-lines{font-size:calc(clamp(12px,min(1.5vw,calc(2.35*var(--vh))),20px)*var(--k,1));font-weight:500;line-height:1.7;word-break:keep-all;flex:none}
-.d-lines .gp{height:.9em}
+.d-lines .dp+.dp{margin-top:.9em}
+.dfi{opacity:0;transition:opacity .9s ease var(--dd,0s)}
+.d-left.show .dfi{opacity:1}
 .d-lines.todo{opacity:.7}
 .d-notes{margin-top:calc(calc(3*var(--vh))*var(--k,1));display:grid;gap:calc(calc(1.5*var(--vh))*var(--k,1));flex:none;font-size:calc(clamp(11px,min(1.2vw,calc(1.9*var(--vh))),16px)*var(--k,1));line-height:1.35}
 .d-notes b{display:block;font-weight:700;margin-bottom:.15em}
@@ -810,13 +812,14 @@ function openDetail(id){
   const s = sById(id); detailId = id; const tt = T[lang];
   $('#dBg').style.cssText = `background:${s.bg || '#d3d3d3'}`; $('#dBg').innerHTML = '<i class="dimg"></i>'; fadeInImg($('#dBg .dimg'), imgUrls(s, 'display'));
   const ps = s.txt ? (s.txt[lang] || s.txt.ko) : null;
-  const lines = ps ? `<div class="d-lines">${ps.map((p, n) => (n ? '<div class="gp"></div>' : '') + p.map(l => `<div>${esc(l)}</div>`).join('')).join('')}</div>` : `<div class="d-lines todo">${tt.todo}</div>`;
+  const lines = ps ? `<div class="d-lines">${ps.map((p, n) => `<div class="dp dfi" style="--dd:${(1.5 + n*.65).toFixed(2)}s">${p.map(l => `<div>${esc(l)}</div>`).join('')}</div>`).join('')}</div>` : `<div class="d-lines todo dfi" style="--dd:1.5s">${tt.todo}</div>`;
   const dk = s.tone === 'dark', col = dk ? '#FFFFFF' : '#141E33';
   $('#detail').classList.toggle('tone-d', dk); $('#dLeft').style.setProperty('--tc', col);
-  const notes = s.notes ? `<div class="d-notes">${Object.entries(s.notes).map(([k,v]) => `<div><b>${k}</b><span>${esc(pk(v))}</span></div>`).join('')}</div>` : '';
-  $('#dLeft').innerHTML = `<img class="stamp" alt="" src="${IMG_DIR}stamp${s.no}.png">` + `<div class="d-name">${esc(s.en || s.ko)}</div>` + lines + notes;
+  const notes = s.notes ? `<div class="d-notes">${Object.entries(s.notes).map(([k,v],i) => `<div class="dfi" style="--dd:${(3.6 + i*.65).toFixed(2)}s"><b>${k}</b><span>${esc(pk(v))}</span></div>`).join('')}</div>` : '';
+  $('#dLeft').innerHTML = `<img class="stamp dfi" style="--dd:.3s" alt="" src="${IMG_DIR}stamp${s.no}.png">` + `<div class="d-name dfi" style="--dd:.9s">${esc(s.en || s.ko)}</div>` + lines + notes;
   $('#dPick').textContent = state.scent === id ? tt.unpick : tt.pick;
   $('#detail').classList.add('on'); document.body.classList.add('ovl'); poke();
+  const dl = $('#dLeft'); dl.classList.remove('show'); void dl.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => dl.classList.add('show')));
   const si = $('#dLeft img.stamp'); if(si){ si.onerror = () => { si.outerHTML = stampSvg(s, col); fitDetail(); }; si.onload = fitDetail; }
   fitDetail();
 }
@@ -824,7 +827,7 @@ function fitDetail(){   // 문장이 길어도 화면 안에 들어오도록 글
   const L = $('#dLeft'); let k = 1; L.style.setProperty('--k', 1);
   while(k > .5 && L.scrollHeight > L.clientHeight + 1){ k = Math.round((k - .04) * 100) / 100; L.style.setProperty('--k', k); }
 }
-const closeDetail = () => { $('#detail').classList.remove('on'); document.body.classList.remove('ovl'); };
+const closeDetail = () => { $('#dLeft').classList.remove('show'); $('#detail').classList.remove('on'); document.body.classList.remove('ovl'); };
 $('#dClose').addEventListener('click', closeDetail);
 $('#dPick').addEventListener('click', () => { pickScent(detailId); closeDetail(); });
 
