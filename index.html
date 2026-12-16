@@ -15,6 +15,8 @@
 <style>
 :root{--vh:1vh}
 /* 한글 서체 Pretendard: fonts/ 폴더의 파일을 먼저 사용 (인터넷 CDN 은 대체용) */
+@font-face{font-family:"KoyomiYuru";font-weight:100 900;font-display:swap;src:url("fonts/Koyomiyuru.woff") format("woff")}
+@font-face{font-family:"AaNDYM";font-weight:100 900;font-display:swap;src:url("fonts/AaNDYM.woff") format("woff")}
 @font-face{font-family:"PretendardLocal";font-weight:400;font-display:swap;src:url("fonts/Pretendard-Regular.woff2") format("woff2")}
 @font-face{font-family:"PretendardLocal";font-weight:500;font-display:swap;src:url("fonts/Pretendard-Medium.woff2") format("woff2")}
 @font-face{font-family:"PretendardLocal";font-weight:600;font-display:swap;src:url("fonts/Pretendard-SemiBold.woff2") format("woff2")}
@@ -28,8 +30,8 @@
 body.rcpt{--fg:#fff;--bg:#141E33;--gray:#aab1c3;--line:#33405c}
 body.rcpt .ctrl{display:none}
 body.dk{--fg:#fff;--bg:#141E33;--gray:#aab1c3;--line:#33405c}
-body.l-zh{--sans:PretendardLocal,Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif}
-body.l-ja{--sans:PretendardLocal,Pretendard,"Noto Sans JP","Noto Sans KR",sans-serif}
+body.l-zh{--sans:AaNDYM,PretendardLocal,Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif}
+body.l-ja{--sans:KoyomiYuru,PretendardLocal,Pretendard,"Noto Sans JP","Noto Sans KR",sans-serif}
 body.l-en .sentence,body.l-zh .sentence,body.l-ja .sentence,body.l-en .steps li,body.l-zh .steps li,body.l-ja .steps li,body.l-en .q-ko,body.l-zh .q-ko,body.l-ja .q-ko,body.l-en .s-title,body.l-zh .s-title,body.l-ja .s-title,body.l-en .d-lines,body.l-zh .d-lines,body.l-ja .d-lines,body.l-en #receipt .it div,body.l-zh #receipt .it div,body.l-ja #receipt .it div,body.l-en #receipt .foot p,body.l-zh #receipt .foot p,body.l-ja #receipt .foot p{word-break:normal;line-break:strict}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow:hidden;
@@ -54,6 +56,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .g-sub{font-size:clamp(16px,2vw,26px);font-weight:600;margin:calc(2.2*var(--vh)) 0 calc(4*var(--vh));color:var(--gray);letter-spacing:.2em;text-align:center}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,calc(2*var(--vh)),22px);max-width:34em}
 .steps li{display:flex;gap:1.1em;align-items:baseline;font-size:clamp(16px,2.1vw,27px);line-height:1.5;word-break:keep-all}
+body.l-ja .steps,body.l-zh .steps{max-width:min(44em,90vw)}
+body.l-ja .steps li,body.l-zh .steps li{font-size:clamp(15px,1.95vw,25px)}
+body.l-ja .sentence,body.l-zh .sentence{max-width:min(27em,92vw)}
 .steps b{font-family:var(--sans);font-weight:500;font-size:1.25em;min-width:1.1em;color:var(--fg)}
 /* buttons */
 .btn{appearance:none;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:600 clamp(15px,1.8vw,22px) var(--sans);
@@ -539,7 +544,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  s2:"気持ちはあるのに、言葉にするのは照れくさくて、<br>先延ばしにした日もありませんか。",
  s3:"伝えられなかった言葉を、<br>THE GIFT HOTELが代わりにお預かりします。",
  gSub:"体験方法",
- g1:"誰かを思い浮かべながら、受付票にチェックしてください",g2:"まずハンドクリームの香りを試して、その人に贈りたい香りを貼ってください",
+ g1:"誰かを思い浮かべながら、受付票にチェックしてください",g2:"ハンドクリームを試して、贈りたい香りを貼ってください",
  g3:"便箋とペンを選んで、その人への言葉を少し書いてください",g4:"部屋を出て、スタッフに受付票をお渡しください。",
  start:"はじめる",back:"← 戻る",next:"次へ",
  qto:"誰に手紙を届けたいですか？",qfeel:"どんな気持ちから届けたいですか？",qwish:"2027年には、その人にこうなってほしい",qwhen:"この手紙をいつ届けたいですか？",
