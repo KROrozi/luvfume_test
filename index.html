@@ -132,7 +132,8 @@ body.ovl .ctrl{display:none}
 .ctrl .langs{display:none!important}
 .lang-t{font:400 clamp(26px,3.4vw,44px) var(--disp);letter-spacing:.04em;margin-bottom:calc(5*var(--vh));color:var(--fg)}
 .langpick{display:flex;gap:clamp(12px,1.8vw,22px);flex-wrap:wrap;justify-content:center;max-width:90vw}
-.langpick .chip{padding:.7em 1.7em;font-size:clamp(18px,2.4vw,30px)}
+.langpick .chip{padding:0 1.7em;font-size:clamp(18px,2.4vw,30px);line-height:1;height:2.8em;min-width:6.4em;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+#langStart{min-width:11em;height:3.4em;line-height:1;padding:0 1.5em;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .ctrl .hp span{font-size:1.15em;font-weight:700;color:var(--fg);line-height:1}
 .help{position:fixed;inset:0;z-index:60;background:rgba(20,30,51,.55);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .help.on{opacity:1;visibility:visible}
@@ -167,23 +168,18 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 .overlay.on{opacity:1;visibility:visible;transition:opacity .7s ease}
 .d-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
 /* 상세 화면은 이미지(png)에 글자가 들어가므로 텍스트·선택 버튼·흰 그라데이션을 숨깁니다 (데이터는 그대로 남아 있음) */
-#dLeft,#dRight,.d-actions{display:none!important}
-.d-left{position:absolute;left:5vw;top:calc(5*var(--vh));bottom:calc(11*var(--vh));width:min(54vw,640px);display:flex;flex-direction:column;color:var(--navy);overflow:hidden}
-.d-left svg.stamp{width:calc(clamp(120px,min(15vw,calc(26*var(--vh))),230px)*var(--k,1));height:auto;flex:none}
-.d-name{font-family:var(--disp);font-size:calc(clamp(30px,min(5vw,calc(8*var(--vh))),64px)*var(--k,1));letter-spacing:.04em;line-height:1.02;margin:calc(calc(2.2*var(--vh))*var(--k,1)) 0 calc(calc(2.4*var(--vh))*var(--k,1));flex:none}
-.d-lines{font-size:calc(clamp(13px,min(1.55vw,calc(2.5*var(--vh))),21px)*var(--k,1));font-weight:600;line-height:1.6;word-break:keep-all;flex:none}
-.d-lines .gp{height:.85em}
-.d-lines.todo{color:#6b7385;font-weight:500}
-.d-meta{margin-top:auto;display:grid;gap:clamp(8px,calc(1.8*var(--vh)),18px);flex:none}
-.d-meta .r{display:flex;align-items:center;gap:.9em;font-size:clamp(12px,min(1.3vw,calc(2.1*var(--vh))),17px);font-weight:600;max-width:24em}
-.d-meta .r .lb{min-width:4.6em}
-.d-meta .r .v{min-width:3.4em;text-align:right}
-.d-meta .r .m{display:flex;flex-direction:column;align-items:center;font-weight:600;font-size:.82em;gap:.25em;min-width:4.2em}
-.d-meta .r .m svg{width:1.9em;height:1.9em}
-.d-meta .r .ln{flex:1;height:1px;background:var(--navy);opacity:.8}
-.d-right{position:absolute;right:4vw;bottom:calc(11*var(--vh));text-align:right;color:var(--navy);display:grid;gap:clamp(10px,calc(2.2*var(--vh)),24px)}
-.d-right b{display:block;font-size:clamp(12px,min(1.4vw,calc(2.2*var(--vh))),19px);font-weight:700;margin-bottom:.2em}
-.d-right span{font-size:clamp(12px,min(1.4vw,calc(2.2*var(--vh))),19px);font-weight:500}
+#dRight,.d-actions{display:none!important}
+.d-scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(255,255,255,.62),rgba(255,255,255,.34) 55%,rgba(255,255,255,0) 100%)}
+.overlay.tone-d .d-scrim{background:radial-gradient(ellipse 46% 52% at 50% 46%,rgba(8,12,16,.58),rgba(8,12,16,.3) 55%,rgba(8,12,16,0) 100%)}
+.d-left{position:absolute;left:0;right:0;top:calc(4*var(--vh));bottom:calc(13*var(--vh));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--tc,#141E33);overflow:hidden}
+.d-left svg.stamp{width:calc(clamp(96px,min(11vw,calc(19*var(--vh))),170px)*var(--k,1));height:auto;flex:none}
+.d-name{font-family:var(--disp);font-size:calc(clamp(26px,min(4.2vw,calc(6.6*var(--vh))),54px)*var(--k,1));letter-spacing:.04em;line-height:1.02;margin:calc(calc(1.8*var(--vh))*var(--k,1)) 0 calc(calc(2.4*var(--vh))*var(--k,1));flex:none}
+.d-lines{font-size:calc(clamp(12px,min(1.5vw,calc(2.35*var(--vh))),20px)*var(--k,1));font-weight:500;line-height:1.7;word-break:keep-all;flex:none}
+.d-lines .gp{height:.9em}
+.d-lines.todo{opacity:.7}
+.d-notes{margin-top:calc(calc(3*var(--vh))*var(--k,1));display:grid;gap:calc(calc(1.5*var(--vh))*var(--k,1));flex:none;font-size:calc(clamp(11px,min(1.2vw,calc(1.9*var(--vh))),16px)*var(--k,1));line-height:1.35}
+.d-notes b{display:block;font-weight:700;margin-bottom:.15em}
+.d-notes span{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
 .d-close{position:absolute;right:3vw;top:calc(3*var(--vh));z-index:3;appearance:none;border:0;background:rgba(255,255,255,.7);width:clamp(40px,4vw,54px);height:clamp(40px,4vw,54px);border-radius:50%;font-size:clamp(18px,2vw,26px);color:var(--navy);cursor:pointer}
 .d-actions{position:absolute;left:0;right:0;bottom:calc(3.4*var(--vh));display:flex;justify-content:center}
 /* countdown */
@@ -311,7 +307,7 @@ body.l-ja .exsheet{--hw:Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.
 <!-- 00 언어 선택 (가장 처음 화면) -->
 <section class="screen" data-id="lang">
   <div class="lang-t fi" style="--d:.1s">Language</div>
-  <div class="langpick fi" style="--d:.5s"><button class="chip" type="button" data-pick="ko">한국어</button><button class="chip" type="button" data-pick="en">English</button><button class="chip" type="button" data-pick="zh">中文</button><button class="chip" type="button" data-pick="ja">日本語</button></div>
+  <div class="langpick fi" style="--d:.5s"><button class="chip" type="button" data-pick="ko">한국어</button><button class="chip" type="button" data-pick="en">English</button><button class="chip" type="button" data-pick="ja">日本語</button><button class="chip" type="button" data-pick="zh">中文</button></div>
   <div class="fi" style="--d:.9s;margin-top:calc(5*var(--vh))"><button class="btn solid" type="button" id="langStart" disabled>Start</button></div>
 </section>
 
@@ -448,6 +444,7 @@ body.l-ja .exsheet{--hw:Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.
 </div>
 <div class="overlay" id="detail">
   <div class="d-bg" id="dBg"></div>
+  <div class="d-scrim"></div>
   <button class="d-close" id="dClose" aria-label="닫기">✕</button>
   <div class="d-left" id="dLeft"></div>
   <div class="d-right" id="dRight"></div>
@@ -716,48 +713,48 @@ const bgFor = (s, kind) => { const f = IMG_DIR + 'scent' + s.no + '_' + kind; re
 const NOTE = (t,m,b) => ({TOP:t, MIDDLE:m, BASE:b});
 /* 향 데이터: txt = 문단(배열)의 배열, notes = TOP/MIDDLE/BASE. 이미지(img)를 넣으면 선택 화면·상세 화면에 그대로 들어갑니다. */
 const SCENTS = [
-  {id:'berry', ko:'베리베이 오', en:'BERRYBAIE EAU', no:'02', scene:'', bg:'linear-gradient(160deg,#c7d3ea,#e9d3dc)',
+  {id:'berry', tone:'dark', ko:'베리베이 오', en:'BERRYBAIE EAU', no:'02', scene:'101', bg:'linear-gradient(160deg,#c7d3ea,#e9d3dc)',
    txt:{
     ko:[['갓 수확한 블랙커런트 꽃봉오리가','월계수 잎을 감으니','짙은 과즙향과 녹진한 초록 잎의','생기가 대기를 교차하며 감싸안는다.'],['쌉쌀한 자몽,','그 곁에 피어난 로즈와 피오니','이슬젖은 녹진한 숲 사이로','빛의 온기가 감도는 자리에','시더우드와 머스크가 여운을 남긴다.'],['잊고 싶지 않은,','잊혀 지고 싶지 않은 순간을','그 분에게 말로 다 하지 못한','감사의 마음을 선물합니다.']],
     en:[['Freshly picked blackcurrant buds','wrap themselves in bay leaves,','and the deep scent of juicy fruit','crosses with the vivid green of the leaves,','enfolding the air.'],['Bittersweet grapefruit,','with rose and peony blooming beside it.','Through a dew-soaked, lush forest,','where the warmth of light lingers,','cedarwood and musk leave a lasting trace.'],['A moment you never want to forget,','or be forgotten from —','a gift of the gratitude','you could not put into words','for someone dear.']],
     zh:[['刚采摘的黑加仑花蕾','缠绕着月桂叶,','浓郁的果汁香气与','饱满翠绿的叶片生机','交织着拥抱空气。'],['微苦的葡萄柚,','绽放在它身旁的玫瑰与牡丹,','在沾满露水的浓绿森林之间,','光的暖意流转之处,','雪松与麝香留下悠长余韵。'],['不想忘记、','也不想被遗忘的瞬间,','把对那位无法用言语','说尽的感谢之心,作为礼物送给 TA。']],
     ja:[['摘みたてのカシスのつぼみが','月桂樹の葉に寄り添うと、','濃厚な果汁の香りと、深い緑の葉の','生気が大気の中で交わり、包み込みます。'],['ほろ苦いグレープフルーツ、','その傍らに咲くローズとピオニー、','露に濡れた深い森の合間、','光のぬくもりが漂う場所に、','シダーウッドとムスクが余韻を残します。'],['忘れたくない、','忘れられたくない瞬間を、','あの方に言葉では伝えきれなかった','感謝の気持ちとして贈ります。']]},
    notes:NOTE('Blackcurrant, Grapefruit','Rose, Peony','Musk, Cedarwood')},
-  {id:'blanc', ko:'블랑 르 누아', en:'BLANC LE NOIR', no:'12', scene:'', bg:'linear-gradient(160deg,#dfe6ea,#c9d2dc)',
+  {id:'blanc', ko:'블랑 르 누아', en:'BLANC LE NOIR', no:'12', scene:'101', bg:'linear-gradient(160deg,#dfe6ea,#c9d2dc)',
    txt:{
-    ko:[['빨랫줄 끝에 살며시','집어 널어둔 구름 한 뭉치','두터운 옷을 벗어 던지고,','참아왔던 피부의 숨결을 느낀다.','맑고 보송하게 감싸는','화이트 플로럴 머스크의 하모니'],['레몬과 프리지아의 산뜻한 첫 바람 위로','로즈와 자스민이 몽글몽글 피어오르고','바닐라와 머스크, 은방울꽃이','무질서 했던 시간을 잠잠하게'],['애쓰며 지낸 당신에게,','자유로운 삶이 주는 아름다운 순간과','잊고 있던 순수함을 선물합니다.']],
-    en:[['A bundle of cloud, gently pinned','at the end of the clothesline.','Shedding heavy clothes,','you feel your long-held-in skin breathe.','A harmony of white floral musk','wraps you, clear and downy.'],['Over the fresh first breeze of lemon and freesia,','rose and jasmine bloom softly,','and vanilla, musk and lily of the valley','quiet the once-disordered hours.'],['To you, who have tried so hard,','we give the beautiful moments of a free life','and the innocence you had forgotten.']],
-    zh:[['轻轻夹在晾衣绳末端的','一团云朵','脱下厚重的衣服,','感受久违舒展的肌肤呼吸。','清澈蓬松地包裹着你的','白色花香麝香的和谐'],['柠檬与小苍兰清爽的第一缕风之上,','玫瑰与茉莉软绵绵地绽放,','香草、麝香与铃兰','让曾经杂乱的时光归于平静。'],['送给努力生活的你,','自由人生带来的美好瞬间','与被遗忘的纯真。']],
-    ja:[['物干し竿の端にそっと','干した、ひとかたまりの雲','厚い服を脱ぎ捨て、','我慢していた肌の息づかいを感じる。','澄んでふんわりと包み込む','ホワイトフローラルムスクのハーモニー'],['レモンとフリージアの爽やかな最初の風の上に','ローズとジャスミンがふんわりと咲き、','バニラとムスク、スズランが','乱れていた時間を静かに整えます。'],['頑張って過ごしてきたあなたへ、','自由な暮らしがくれる美しい瞬間と','忘れていた純粋さを贈ります。']]},
+    ko:[["빨랫줄 끝에 살며시 집어 널어둔 구름 한 뭉치", "맑고 보송하게 감싸는 화이트 플로럴 머스크"], ["레몬과 프리지아 바람 위로 로즈와 자스민이 피어오르고", "바닐라와 머스크, 은방울꽃이 시간을 잠잠하게 한다."], ["애쓰며 지낸 당신에게,", "잊고 있던 순수함과 아름다운 순간을 선물합니다."]],
+    en:[["A bundle of cloud gently pinned to the end of a clothesline,", "a white floral musk that wraps you, clear and downy."], ["Over a breeze of lemon and freesia, rose and jasmine bloom,", "and vanilla, musk and lily of the valley quiet the hours."], ["To you, who have tried so hard,", "we give the innocence you had forgotten and a beautiful moment."]],
+    zh:[["轻轻夹在晾衣绳末端的一团云朵", "清澈蓬松地包裹着你的白色花香麝香"], ["柠檬与小苍兰的微风之上,玫瑰与茉莉绽放", "香草、麝香与铃兰让时间归于平静。"], ["送给努力生活的你", "被遗忘的纯真与美好的瞬间。"]],
+    ja:[["物干し竿の端にそっと干した、ひとかたまりの雲", "澄んでふんわりと包み込むホワイトフローラルムスク"], ["レモンとフリージアの風の上にローズとジャスミンが咲き", "バニラとムスク、スズランが時間を静かに整えます。"], ["頑張って過ごしてきたあなたへ", "忘れていた純粋さと美しい瞬間を贈ります。"]]},
    notes:NOTE('Lemon, Freesia, Rose','Jasmine, Anise, Sandalwood','Musk, Vanilla, Lily of the Valley')},
   {id:'ecrin', ko:'에끄랑', en:'ECRIN', no:'03', scene:'101', img:IMG_ECRIN,
    short:L4('복숭아 과즙을 머금은 듯 달콤한 프루티 플로럴','A fruity floral, sweet as if soaked in peach juice','仿佛浸满蜜桃果汁的香甜果香花香','桃の果汁を含んだような、甘いフルーティフローラル'),
    txt:{
-    ko:[['생일 케이크 위에 꽂아 둔','플라밍고 깃털 한 가닥','복숭아 과즙을 머금은 듯','달콤한 프루티 플로럴'],['살구와 자몽의 산뜻한 첫인상 위로,','발그레 익은 복숭아와','로즈가 피어나고','샌달우드와 머스크가','보송한 온기로 포근하게 남는다.'],['입안 가득 퍼지는 달콤함이','봄의 모든 기억을 담아내듯','서서히 스며드는 새로운 순간을,','그 설레는 하루를 선물합니다.']],
-    en:[['A single flamingo feather','tucked into a birthday cake,','sweet as if soaked in peach juice —','a fruity floral'],['Over a fresh first impression of apricot and grapefruit,','a blushing ripe peach','and rose unfold,','while sandalwood and musk','linger in a soft, downy warmth.'],['As sweetness fills the mouth,','holding every memory of spring,','we give you this slowly seeping new moment,','this fluttering day.']],
-    zh:[['插在生日蛋糕上的','一根火烈鸟羽毛','仿佛浸满蜜桃果汁','香甜的果香花香'],['杏子与葡萄柚清爽的初印象之上,','泛红熟透的蜜桃','与玫瑰悄然绽放,','檀香与麝香','以蓬松的暖意温柔留下。'],['满口弥漫的甜蜜','仿佛装下了春天所有的记忆,','把慢慢渗入的崭新时刻、','那悸动的一天送给你。']],
-    ja:[['誕生日ケーキに挿した','フラミンゴの羽根ひとひら','桃の果汁を含んだような','甘いフルーティフローラル'],['あんずとグレープフルーツの爽やかな第一印象の上に、','ほんのり赤く熟した桃と','ローズが咲き、','サンダルウッドとムスクが','ふんわりとした温もりで穏やかに残ります。'],['口いっぱいに広がる甘さが','春のすべての記憶を映すように','ゆっくりと染み込む新しい瞬間を、','そのときめく一日を贈ります。']]},
+    ko:[["생일 케이크 위에 꽂아 둔 플라밍고 깃털 한 가닥", "복숭아 과즙을 머금은 듯 달콤한 프루티 플로럴"], ["살구와 자몽의 첫인상 위로 복숭아와 로즈가 피어나고", "샌달우드와 머스크가 보송한 온기로 포근하게 남는다."], ["봄의 모든 기억을 담아내듯 서서히 스며드는", "그 설레는 하루를 선물합니다."]],
+    en:[["A single flamingo feather tucked into a birthday cake,", "a fruity floral, sweet as if soaked in peach juice."], ["Over a first impression of apricot and grapefruit, peach and rose bloom,", "while sandalwood and musk linger in a soft, downy warmth."], ["Like holding every memory of spring, it seeps in slowly —", "we give you this fluttering day."]],
+    zh:[["插在生日蛋糕上的一根火烈鸟羽毛", "仿佛浸满蜜桃果汁般香甜的果香花香"], ["杏子与葡萄柚的初印象之上,蜜桃与玫瑰悄然绽放", "檀香与麝香以蓬松的暖意温柔留下。"], ["如同装下春天所有的记忆,慢慢渗入", "把那悸动的一天送给你。"]],
+    ja:[["誕生日ケーキに挿したフラミンゴの羽根ひとひら", "桃の果汁を含んだような、甘いフルーティフローラル"], ["あんずとグレープフルーツの第一印象の上に、桃とローズが咲き", "サンダルウッドとムスクがふんわりとした温もりで穏やかに残ります。"], ["春のすべての記憶を映すように、ゆっくりと染み込む", "そのときめく一日を贈ります。"]]},
    notes:NOTE('Bergamot, Lemon, Grapefruit, Apricot','Peach, Rose, Jasmine, Lily of the Valley','Ambroxan, Sandalwood, Musk')},
-  {id:'fleur', ko:'라 플레르', en:'LA FLEURS', no:'06', scene:'', bg:'linear-gradient(160deg,#f1d9e0,#e3d0e6)',
+  {id:'fleur', ko:'라 플레르', en:'LA FLEURS', no:'06', scene:'101', bg:'linear-gradient(160deg,#f1d9e0,#e3d0e6)',
    txt:{
-    ko:[['토끼 귀에 장난스럽게 묶어둔','튤립 부케의 향','레몬과 라임,','은방울꽃의 사랑스러움 위로','흩날리는 튤립과 프리지아, 허니서클'],['아침 내음을 타고 풍겨오는','오렌지 블라썸과 화이트우드,','머스크가 으깨진 꽃잎 사이로','다채로운 향기를'],['마음을 가득 담아 주고 싶은 순간에','겹겹이 포개진 꽃다발을 선물합니다.']],
-    en:[['The scent of a tulip bouquet','playfully tied to a rabbit’s ears —','lemon and lime,','and the loveliness of lily of the valley,','with tulip, freesia and honeysuckle drifting above.'],['Carried on the morning air,','orange blossom and white wood,','and musk among crushed petals','release a many-colored fragrance.'],['For the moment you want to give your whole heart,','we offer a bouquet of layered flowers.']],
-    zh:[['系在兔耳朵上','调皮的郁金香花束之香','柠檬与青柠,','铃兰的可爱之上','飘散着郁金香、小苍兰与忍冬'],['乘着清晨的气息飘来','橙花与白木,','麝香在被揉碎的花瓣间','散发出缤纷的香气'],['在想要倾注满满心意的时刻,','送你一束层层叠叠的花束。']],
-    ja:[['うさぎの耳にいたずらっぽく結んだ','チューリップブーケの香り','レモンとライム、','スズランの愛らしさの上に','舞い散るチューリップとフリージア、ハニーサックル'],['朝の香りに乗って漂う','オレンジブロッサムとホワイトウッド、','ムスクが、散った花びらの間から','色とりどりの香りを'],['心をいっぱいに込めて贈りたい瞬間に、','幾重にも重なる花束を贈ります。']]},
+    ko:[["토끼 귀에 장난스럽게 묶어둔 튤립 부케의 향", "레몬과 라임, 은방울꽃의 사랑스러움"], ["흩날리는 튤립과 프리지아, 허니서클 위로", "오렌지 블라썸과 화이트우드, 머스크가 번진다."], ["마음을 가득 담아 주고 싶은 순간에", "겹겹이 포개진 꽃다발을 선물합니다."]],
+    en:[["The scent of a tulip bouquet playfully tied to a rabbit’s ears,", "the loveliness of lemon, lime and lily of the valley."], ["Over drifting tulip, freesia and honeysuckle,", "orange blossom, white wood and musk spread softly."], ["For the moment you want to give your whole heart,", "we offer a bouquet of layered flowers."]],
+    zh:[["系在兔耳朵上、调皮的郁金香花束之香", "柠檬与青柠,铃兰的可爱"], ["飘散的郁金香、小苍兰与忍冬之上", "橙花、白木与麝香缓缓晕开。"], ["在想要倾注满满心意的时刻", "送你一束层层叠叠的花束。"]],
+    ja:[["うさぎの耳にいたずらっぽく結んだチューリップブーケの香り", "レモンとライム、スズランの愛らしさ"], ["舞い散るチューリップとフリージア、ハニーサックルの上に", "オレンジブロッサムとホワイトウッド、ムスクが広がります。"], ["心をいっぱいに込めて贈りたい瞬間に", "幾重にも重なる花束を贈ります。"]]},
    notes:NOTE('Lemon, Lime, Lily of the Valley','Tulip, Freesia, Honeysuckle','Musk, White Wood, Orange Blossom')},
-  {id:'rose', ko:'플뤼 드 로즈', en:'PLUIE DE ROSE', no:'16', scene:'', bg:'linear-gradient(160deg,#f2d2d2,#e8c4c0)',
+  {id:'rose', tone:'dark', ko:'플뤼 드 로즈', en:'PLUIE DE ROSE', no:'16', scene:'101', bg:'linear-gradient(160deg,#f2d2d2,#e8c4c0)',
    txt:{
     ko:[['안개비가 내린 밤','장미 한 송이와 여인','신비로운 정원에서','고고한 장미를 골라 담아낸','로즈 플로럴'],['진한 카시스와 블랙커런트,','그 위로 내뿜는 붉은 장미의 향','푸른 줄기의 결을','서늘하게 붙드는 시더와 베티버'],['스스로의 색을 아는','우아한 당신께,','특별한 날을 선물합니다.']],
     en:[['A night of misty rain,','a single rose and a woman.','In a mysterious garden,','she gathers the most noble rose —','a rose floral.'],['Deep cassis and blackcurrant,','with the scent of a red rose breathing above them,','while cedar and vetiver coolly hold','the grain of the green stems.'],['To you, elegant one,','who knows your own color,','we give a special day.']],
     zh:[['细雨轻雾的夜晚','一朵玫瑰与一位女子','在神秘的花园里','挑选出高傲的玫瑰','玫瑰花香'],['浓郁的黑醋栗与黑加仑,','其上散发出红玫瑰的香气,','雪松与岩兰草','清凉地握住青绿枝茎的纹理。'],['送给懂得自己色彩的','优雅的你,','一个特别的日子。']],
     ja:[['霧雨の降る夜','一輪のバラと一人の女性','神秘の庭で','気高いバラを選び取った','ローズフローラル'],['濃厚なカシスとブラックカラント、','その上に立ちのぼる赤いバラの香り','青い茎の質感を','ひんやりと引き締めるシダーとベチバー'],['自分の色を知っている','優雅なあなたへ、','特別な日を贈ります。']]},
    notes:NOTE('Cassis, Blackcurrant','Rose','Cedar, Vetiver, Musk')},
-  {id:'prota', ko:'프로타고니스트', en:'PROTAGONIST', no:'18', scene:'', bg:'linear-gradient(160deg,#d8cdbd,#bfae98)',
+  {id:'prota', ko:'프로타고니스트', en:'PROTAGONIST', no:'18', scene:'101', bg:'linear-gradient(160deg,#d8cdbd,#bfae98)',
    txt:{
-    ko:[['빛과 어둠 사이 속 고요함이','감각을 자극할 때','별들 뒤의 속삭임처럼','몽롱함이 맴도는 스파이시 우디','매그놀리아와 씨 미네랄의 평온함 위로,','시나몬과 핑크 페퍼가 떨어진다.'],['샌달우드와 바닐라, 파출리가 들어간','호두 아이스크림같은','단단함과 부드러움이 공존하며','어우러지는 중성적인 향취'],['스포트라이트가 비춰진 무대 위에','찬란한 순간','마지막 커튼콜 처럼','긴 여운을 선물합니다']],
-    en:[['When the stillness between light and dark','stirs the senses,','like a whisper behind the stars,','a hazy, spicy woody scent lingers.','Over the calm of magnolia and sea minerals,','cinnamon and pink pepper fall.'],['With sandalwood, vanilla and patchouli,','like walnut ice cream,','firmness and softness coexist','in a gender-neutral aroma.'],['On a stage lit by the spotlight,','a dazzling moment —','like the final curtain call,','we give you a long, lingering afterglow.']],
-    zh:[['光与暗之间的静谧','刺激感官之时,','如同星辰背后的低语,','朦胧萦绕的辛辣木质香。','玉兰与海洋矿物的平静之上,','肉桂与粉红胡椒悄然落下。'],['融入檀香、香草与广藿香,','宛如核桃冰淇淋般','坚实与柔软并存','交融出中性的香韵'],['在聚光灯照亮的舞台上,','那璀璨的瞬间,','如同最后的谢幕,','送你悠长的余韵。']],
-    ja:[['光と闇のあいだの静けさが','感覚を刺激するとき、','星々の後ろのささやきのように','まどろみが漂うスパイシーウッディ。','マグノリアとシーミネラルの穏やかさの上に','シナモンとピンクペッパーが降りそそぐ。'],['サンダルウッドとバニラ、パチュリが入った','くるみアイスクリームのような','堅さとやわらかさが共存し','溶け合う中性的な香り'],['スポットライトに照らされた舞台の上、','きらめく瞬間を','最後のカーテンコールのような','長い余韻として贈ります。']]},
+    ko:[["빛과 어둠 사이 속 고요함이 감각을 자극할 때", "별들 뒤의 속삭임처럼 몽롱한 스파이시 우디"], ["매그놀리아와 씨 미네랄 위로 시나몬과 핑크 페퍼,", "샌달우드와 바닐라, 파출리의 단단하고 부드러운 향취"], ["스포트라이트가 비춰진 무대 위 찬란한 순간,", "마지막 커튼콜처럼 긴 여운을 선물합니다."]],
+    en:[["When the stillness between light and dark stirs the senses,", "a hazy spicy woody, like a whisper behind the stars."], ["Over magnolia and sea minerals, cinnamon and pink pepper,", "with the firm yet soft aroma of sandalwood, vanilla and patchouli."], ["A dazzling moment on a stage lit by the spotlight,", "we give you a long afterglow, like the final curtain call."]],
+    zh:[["光与暗之间的静谧刺激感官之时", "如同星辰背后的低语,朦胧的辛辣木质香"], ["玉兰与海洋矿物之上,肉桂与粉红胡椒", "檀香、香草与广藿香坚实而柔软的香韵"], ["聚光灯照亮的舞台上,那璀璨的瞬间", "如同最后的谢幕,送你悠长的余韵。"]],
+    ja:[["光と闇のあいだの静けさが感覚を刺激するとき", "星々の後ろのささやきのような、まどろむスパイシーウッディ"], ["マグノリアとシーミネラルの上にシナモンとピンクペッパー", "サンダルウッドとバニラ、パチュリの堅くやわらかな香り"], ["スポットライトに照らされた舞台の、きらめく瞬間", "最後のカーテンコールのような長い余韻を贈ります。"]]},
    notes:NOTE('Magnolia, Herbal, Clove, Sea Minerals','Spicy, Cinnamon, Pink Pepper','Sandalwood, Vanilla, Patchouli')}
 ];
 SCENTS.sort((a, b) => +a.no - +b.no);   // 실제 향 번호 순서
@@ -767,21 +764,21 @@ const ICONS = {
   flutter:'<svg viewBox="0 0 24 24" fill="none" stroke="#141E33" stroke-width="1.7" stroke-linecap="round"><path d="M9 3c3 3 4 7 1 11"/><path d="M14 4c3 3 3 8-1 12"/><path d="M5 9c2 3 3 7 0 10"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#141E33" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>'
 };
-function stampSvg(s){
+function stampSvg(s, col){ col = col || '#141E33';
   const name = s.en || s.ko, scene = s.scene ? 'TAKE ' + s.scene : 'TAKE', no = 'NO. ' + s.no;
-  return `<svg class="stamp" viewBox="0 0 300 277" fill="none" stroke="#141E33" stroke-width="1.6" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="stamp" viewBox="0 0 300 277" fill="none" stroke="${col}" stroke-width="1.6" xmlns="http://www.w3.org/2000/svg">
    <path d="M6,272 V150 A144,144 0 0 1 294,150 V272 Z"/><path d="M16,272 V150 A134,134 0 0 1 284,150 V272"/>
    <path id="arc${s.id}" d="M40,152 A110,110 0 0 1 260,152" stroke="none"/>
-   <text font-family="South Amsterdam DEMO, Baskervville, serif" font-size="17" letter-spacing="2.6" fill="#141E33" stroke="none" text-anchor="middle"><textPath href="#arc${s.id}" startOffset="50%">LEAVE A SCENT IN MEMORY</textPath></text>
-   <text x="150" y="166" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="34" letter-spacing="1" fill="#141E33" stroke="none" text-anchor="middle">LUVFUME</text>
+   <text font-family="South Amsterdam DEMO, Baskervville, serif" font-size="17" letter-spacing="2.6" fill="${col}" stroke="none" text-anchor="middle"><textPath href="#arc${s.id}" startOffset="50%">LEAVE A SCENT IN MEMORY</textPath></text>
+   <text x="150" y="166" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="34" letter-spacing="1" fill="${col}" stroke="none" text-anchor="middle">LUVFUME</text>
    <rect x="58" y="184" width="184" height="24"/><circle cx="70" cy="196" r="2.4"/><circle cx="230" cy="196" r="2.4"/>
-   <text x="150" y="201" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="13" fill="#141E33" stroke="none" text-anchor="middle">${esc(name).toUpperCase()}</text>
+   <text x="150" y="201" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="13" fill="${col}" stroke="none" text-anchor="middle">${esc(name).toUpperCase()}</text>
    <rect x="22" y="184" width="14" height="86"/><rect x="264" y="184" width="14" height="86"/>
    <rect x="58" y="214" width="88" height="56"/><rect x="152" y="214" width="90" height="56"/>
-   <text x="102" y="232" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="9" fill="#141E33" stroke="none" text-anchor="middle">SCENE</text>
-   <text x="102" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="#141E33" stroke="none" text-anchor="middle">${esc(scene).toUpperCase()}</text>
-   <text x="197" y="232" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="9" fill="#141E33" stroke="none" text-anchor="middle">FRAGRANCE</text>
-   <text x="197" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="#141E33" stroke="none" text-anchor="middle">${esc(no).toUpperCase()}</text></svg>`;
+   <text x="102" y="232" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="9" fill="${col}" stroke="none" text-anchor="middle">SCENE</text>
+   <text x="102" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="${col}" stroke="none" text-anchor="middle">${esc(scene).toUpperCase()}</text>
+   <text x="197" y="232" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="9" fill="${col}" stroke="none" text-anchor="middle">FRAGRANCE</text>
+   <text x="197" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="${col}" stroke="none" text-anchor="middle">${esc(no).toUpperCase()}</text></svg>`;
 }
 /* 향 이미지는 불러와지는 대로 천천히 나타나게 합니다(미리 받아두기 포함) */
 const imgUrls = (s, kind) => { const f = IMG_DIR + 'scent' + s.no + '_' + kind; return [f + '.jpg', f + '.png'].concat(s.img ? [s.img] : []); };
@@ -814,8 +811,10 @@ function openDetail(id){
   $('#dBg').style.cssText = `background:${s.bg || '#d3d3d3'}`; $('#dBg').innerHTML = '<i class="dimg"></i>'; fadeInImg($('#dBg .dimg'), imgUrls(s, 'display'));
   const ps = s.txt ? (s.txt[lang] || s.txt.ko) : null;
   const lines = ps ? `<div class="d-lines">${ps.map((p, n) => (n ? '<div class="gp"></div>' : '') + p.map(l => `<div>${esc(l)}</div>`).join('')).join('')}</div>` : `<div class="d-lines todo">${tt.todo}</div>`;
-  $('#dLeft').innerHTML = stampSvg(s) + `<div class="d-name">${esc(s.en || s.ko)}</div>` + lines;
-  $('#dRight').innerHTML = s.notes ? Object.entries(s.notes).map(([k,v]) => `<div><b>${k}</b><span>${esc(pk(v))}</span></div>`).join('') : '';
+  const dk = s.tone === 'dark', col = dk ? '#FFFFFF' : '#141E33';
+  $('#detail').classList.toggle('tone-d', dk); $('#dLeft').style.setProperty('--tc', col);
+  const notes = s.notes ? `<div class="d-notes">${Object.entries(s.notes).map(([k,v]) => `<div><b>${k}</b><span>${esc(pk(v))}</span></div>`).join('')}</div>` : '';
+  $('#dLeft').innerHTML = stampSvg(s, col) + `<div class="d-name">${esc(s.en || s.ko)}</div>` + lines + notes;
   $('#dPick').textContent = state.scent === id ? tt.unpick : tt.pick;
   $('#detail').classList.add('on'); document.body.classList.add('ovl'); poke();
   fitDetail();
