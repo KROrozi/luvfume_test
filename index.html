@@ -197,7 +197,7 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 /* example letter */
 #screenExample{justify-content:center;padding:calc(2*var(--vh)) 4vw}
 .excap{display:none;font-size:clamp(12px,1.5vw,18px);color:var(--gray);text-align:center;margin-bottom:calc(1.6*var(--vh));letter-spacing:.01em}
-.exsheet{--sw:min(66vw,calc((calc(100*var(--vh)) - calc(50*var(--vh)))/1.22));width:var(--sw);min-height:calc(var(--sw)*1.22);background:#fff;border-radius:calc(var(--sw)/2) calc(var(--sw)/2) calc(var(--sw)*.02) calc(var(--sw)*.02);padding:calc(var(--sw)*.16) calc(var(--sw)*.075) calc(var(--sw)*.05);color:#141E33;font-size:calc(var(--sw)*.06);--hw:"Nanum Pen Script","Noto Sans KR",cursive;font-family:var(--hw);box-sizing:border-box;overflow:hidden;box-shadow:0 calc(1.2*var(--vh)) calc(4*var(--vh)) rgba(0,0,0,.35)}
+.exsheet{--sw:min(66vw,calc((calc(100*var(--vh)) - calc(50*var(--vh)))/1.22));width:var(--sw);min-height:calc(var(--sw)*1.22);background:#fff;border-radius:calc(var(--sw)/2) calc(var(--sw)/2) calc(var(--sw)*.02) calc(var(--sw)*.02);padding:calc(var(--sw)*.16) calc(var(--sw)*.075) calc(var(--sw)*.05);color:#141E33;font-size:calc(var(--sw)*.068);--hw:"Nanum Pen Script","Noto Sans KR",cursive;font-family:var(--hw);box-sizing:border-box;overflow:hidden;box-shadow:0 calc(1.2*var(--vh)) calc(4*var(--vh)) rgba(0,0,0,.35)}
 .exhead{text-align:center;font-family:var(--disp);font-size:.62em;letter-spacing:.06em;color:#141E33;margin:0 0 .9em;line-height:1}
 .exlines .ln.tl{font-size:.74em;height:1.45em;line-height:1.45em}
 .exlines .ln.tl .rule{display:none}
@@ -214,10 +214,10 @@ body.l-en .exsheet{--hw:Caveat,"Segoe Script",cursive;font-size:calc(var(--sw)*.
 body.l-zh .exsheet{--hw:BaoCan,"Ma Shan Zheng","Noto Sans SC",cursive;font-size:calc(var(--sw)*.05)}
 body.l-ja .exsheet{--hw:KoyomiYuru,Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.047)}
 .exlines{display:flex;flex-direction:column;justify-content:flex-start}
-.exlines .ln{position:relative;height:1.5em;line-height:1.55em;white-space:nowrap}
+.exlines .ln{position:relative;height:1.5em;line-height:1.55em;white-space:nowrap;text-align:center}
 .exlines .rule{position:absolute;left:0;right:0;bottom:.12em;height:1px;background:#c6cddd;transform-origin:left;transform:scaleX(0)}
-.exlines .tx{display:inline-block;position:relative;transform:rotate(-.5deg);transform-origin:left bottom;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 32%,transparent 35%);mask-image:linear-gradient(90deg,#000 0,#000 32%,transparent 35%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;padding:.3em .1em}
-.exlines .sg{display:flex;align-items:flex-end;gap:.4em;height:2.7em}
+.exlines .tx{display:inline-block;position:relative;transform:rotate(-.5deg);transform-origin:center bottom;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 32%,transparent 35%);mask-image:linear-gradient(90deg,#000 0,#000 32%,transparent 35%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;padding:.3em .1em}
+.exlines .sg{display:flex;align-items:flex-end;gap:.4em;justify-content:center;height:2.7em}
 .exlines .sg .tx{margin-bottom:-.2em}
 body.l-ja .exlines .sg .tx,body.l-zh .exlines .sg .tx{font-family:Caveat,"Segoe Script",cursive;font-size:1.35em}
 .exlines .sg img{height:2.5em;width:auto;opacity:0;margin-bottom:.05em}
