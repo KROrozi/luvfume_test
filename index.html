@@ -197,11 +197,11 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 /* example letter */
 #screenExample{justify-content:center;padding:calc(2*var(--vh)) 4vw}
 .excap{display:none;font-size:clamp(12px,1.5vw,18px);color:var(--gray);text-align:center;margin-bottom:calc(1.6*var(--vh));letter-spacing:.01em}
-.exsheet{--sw:min(66vw,calc((calc(100*var(--vh)) - calc(34*var(--vh)))/1.22));width:var(--sw);min-height:calc(var(--sw)*1.22);background:#fff;border-radius:calc(var(--sw)/2) calc(var(--sw)/2) calc(var(--sw)*.02) calc(var(--sw)*.02);padding:calc(var(--sw)*.16) calc(var(--sw)*.075) calc(var(--sw)*.05);color:#141E33;font-size:calc(var(--sw)*.066);--hw:"Nanum Pen Script","Noto Sans KR",cursive;font-family:var(--hw);box-sizing:border-box;overflow:hidden;box-shadow:0 calc(1.2*var(--vh)) calc(4*var(--vh)) rgba(0,0,0,.35)}
+.exsheet{--sw:min(66vw,calc((calc(100*var(--vh)) - calc(50*var(--vh)))/1.22));width:var(--sw);min-height:calc(var(--sw)*1.22);background:#fff;border-radius:calc(var(--sw)/2) calc(var(--sw)/2) calc(var(--sw)*.02) calc(var(--sw)*.02);padding:calc(var(--sw)*.16) calc(var(--sw)*.075) calc(var(--sw)*.05);color:#141E33;font-size:calc(var(--sw)*.06);--hw:"Nanum Pen Script","Noto Sans KR",cursive;font-family:var(--hw);box-sizing:border-box;overflow:hidden;box-shadow:0 calc(1.2*var(--vh)) calc(4*var(--vh)) rgba(0,0,0,.35)}
 .exhead{text-align:center;font-family:var(--disp);font-size:.62em;letter-spacing:.06em;color:#141E33;margin:0 0 .9em;line-height:1}
-.exlines .ln.tl{font-size:.84em;height:1.45em;line-height:1.45em}
+.exlines .ln.tl{font-size:.74em;height:1.45em;line-height:1.45em}
 .exlines .ln.tl .rule{display:none}
-.exlines .ln.tl1{margin-top:.7em}
+.exlines .ln.tl1{margin-top:.5em}
 .wn2{font-size:.82em;opacity:.9}
 .sendbox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6vw}
 .sendbox p{margin:0;font-size:clamp(17px,2.4vw,30px);font-weight:600;line-height:1.6;color:var(--fg);white-space:pre-line}
@@ -210,9 +210,9 @@ body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;back
 .arch .art .aimg{background-position:50.6% 50%}
 .d-bg .dimg{background-position:50% 50%}
 .arch .art .aimg.in,.d-bg .dimg.in{opacity:1}
-body.l-en .exsheet{--hw:Caveat,"Segoe Script",cursive;font-size:calc(var(--sw)*.07)}
-body.l-zh .exsheet{--hw:BaoCan,"Ma Shan Zheng","Noto Sans SC",cursive;font-size:calc(var(--sw)*.055)}
-body.l-ja .exsheet{--hw:KoyomiYuru,Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.052)}
+body.l-en .exsheet{--hw:Caveat,"Segoe Script",cursive;font-size:calc(var(--sw)*.064)}
+body.l-zh .exsheet{--hw:BaoCan,"Ma Shan Zheng","Noto Sans SC",cursive;font-size:calc(var(--sw)*.05)}
+body.l-ja .exsheet{--hw:KoyomiYuru,Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.047)}
 .exlines{display:flex;flex-direction:column;justify-content:flex-start}
 .exlines .ln{position:relative;height:1.5em;line-height:1.55em;white-space:nowrap}
 .exlines .rule{position:absolute;left:0;right:0;bottom:.12em;height:1px;background:#c6cddd;transform-origin:left;transform:scaleX(0)}
@@ -222,8 +222,8 @@ body.l-ja .exsheet{--hw:KoyomiYuru,Yomogi,"Noto Sans JP",cursive;font-size:calc(
 body.l-ja .exlines .sg .tx,body.l-zh .exlines .sg .tx{font-family:Caveat,"Segoe Script",cursive;font-size:1.35em}
 .exlines .sg img{height:2.5em;width:auto;opacity:0;margin-bottom:.05em}
 
-.exbar{display:flex;flex-direction:column;align-items:center;gap:calc(1.2*var(--vh));margin-top:calc(1.8*var(--vh))}
-.exbar small{font-size:clamp(12px,1.5vw,18px);color:var(--gray);text-align:center;line-height:1.5;font-weight:400}
+.exbar{display:flex;flex-direction:column;align-items:center;gap:calc(4.2*var(--vh));margin-top:calc(5*var(--vh))}
+.exbar small{font-size:clamp(12px,1.5vw,18px);color:var(--gray);text-align:center;line-height:1.7;font-weight:400}
 .foldbtn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:clamp(15px,1.8vw,22px);color:#141E33;background:#fff;border-radius:99px;padding:calc(1.5*var(--vh)) 4.4vw}
 .foldbtn:disabled{opacity:.5}
 .exsheet{position:relative;z-index:2}
@@ -507,7 +507,7 @@ ko:{touch:"화면을 터치해 주세요",touchShort:"터치",
  more:"자세히 보기",pick:"이 향으로 정할게요",picked:"이 향으로 정했어요",todo:"상세 내용을 준비하고 있어요.",
  delChar:"한 글자 지우기", rLead:"당신에게 전하고 싶은 향", unpick:"선택 해제",loadH:"편지 쓸 준비를 하는 중",helpMsg:"문제가 생기면<br>밖에 있는 안내원을 불러주세요",ok:"확인",loadM:["편지지를 고르고 있어요", "만년필 펜촉을 고르고 있어요", "잉크를 채우고 있어요"], signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
  rTitle:"접수증",rStamp:"수령",rFoot:"전하지 못한 말을 대신 접수했습니다.<br>안내원에게 접수증을 보여주세요.",
- writeNote:"앞쪽에 놓인 편지지를 고르고, 어떤 말을 쓸지 생각해보세요.<br>생각이 잘 나지 않는다면, 당신이 고른 내용들로 만든 예시를 확인해보세요.<br><span class=\"wn2\">편지를 다 적으면 아래 버튼을 눌러주세요.</span>",exCap:"입력하신 내용으로 쓴 예시 편지예요",fold:"접수하러 가기",sendMsg:"고생하셨습니다.\n오늘 떠올린 그 사람에게\n당신의 말이 잘 전달되길 바랍니다.\n밖으로 나가서 접수해주세요.",count:"{n}초 뒤에 첫 화면으로 돌아갑니다",
+ writeNote:"앞쪽에 놓인 편지지를 고르고, 지금 떠오른 사람에게 쓰고 싶은 말들을 적어주세요.<br>생각이 잘 나지 않는다면, 화면 속 예시를 흘낏 봐도 괜찮아요.<br><span class=\"wn2\">편지를 다 적으면 아래 버튼을 눌러주세요.</span>",exCap:"입력하신 내용으로 쓴 예시 편지예요",fold:"접수하러 가기",sendMsg:"고생하셨습니다.\n오늘 떠올린 그 사람에게\n당신의 말이 잘 전달되길 바랍니다.\n밖으로 나가서 접수해주세요.",count:"{n}초 뒤에 첫 화면으로 돌아갑니다",
 },
 en:{touch:"Touch the screen to begin",touchShort:"Touch",
  s1:"A scent drifts past you,<br>and suddenly someone comes to mind.",
@@ -525,7 +525,7 @@ en:{touch:"Touch the screen to begin",touchShort:"Touch",
  more:"Details",pick:"I'll choose this scent",picked:"Scent chosen",todo:"Details coming soon.",
  delChar:"Delete a character", rLead:"A scent to give you", unpick:"Deselect",loadH:"Getting ready to write",helpMsg:"If something goes wrong,<br>please call the staff outside.",ok:"OK",loadM:["Choosing your letter paper", "Picking a fountain-pen nib", "Filling the pen with ink"], signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
  rTitle:"RECEIPT",rStamp:"Received",rFoot:"We have received the words you couldn't say.<br>Please show this receipt to the staff.",
- writeNote:"Pick a letter paper from the front and think about what you want to write.<br>If nothing comes to mind, check this sample made from your choices.<br><span class=\"wn2\">When you have finished writing, press the button below.</span>",exCap:"A sample letter written from your answers",fold:"Go to check-in",sendMsg:"Thank you for your effort.\nI hope your words reach the person you thought of today.\nPlease head outside to check in your letter.",count:"Returning to the start screen in {n} seconds",
+ writeNote:"Pick a letter paper from the front and write what you want to say to the person on your mind.<br>If nothing comes to you, feel free to glance at the sample on screen.<br><span class=\"wn2\">When you have finished writing, press the button below.</span>",exCap:"A sample letter written from your answers",fold:"Go to check-in",sendMsg:"Thank you for your effort.\nI hope your words reach the person you thought of today.\nPlease head outside to check in your letter.",count:"Returning to the start screen in {n} seconds",
 },
 zh:{touch:"请触摸屏幕开始",touchShort:"触摸",
  s1:"擦肩而过的一缕香气,<br>让你忽然想起某个人。",
@@ -543,7 +543,7 @@ zh:{touch:"请触摸屏幕开始",touchShort:"触摸",
  more:"查看详情",pick:"就选这个香气",picked:"已选择此香气",todo:"详情准备中。",
  delChar:"删除一个字", rLead:"想送给你的香气", unpick:"取消选择",loadH:"正在准备写信",helpMsg:"如遇问题,<br>请呼叫外面的工作人员。",ok:"好的",loadM:["正在挑选信纸", "正在挑选钢笔笔尖", "正在为钢笔吸满墨水"], signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
  rTitle:"受理单",rStamp:"已领取",rFoot:"没能说出口的话,我们已代为受理。<br>请向工作人员出示此受理单。",
- writeNote:"请在前方选一张信纸,想一想要写些什么。<br>如果想不出来,可以看看根据您的选择生成的示例。<br><span class=\"wn2\">写完信后,请按下方按钮。</span>",exCap:"根据您填写的内容写成的示例信",fold:"前往受理",sendMsg:"辛苦了。\n愿您的话语能顺利传达给今天想起的那个人。\n请到外面办理受理。",count:"{n} 秒后将返回首页",
+ writeNote:"请在前方选一张信纸,写下想对此刻想起的那个人说的话。<br>如果想不出来,不妨瞄一眼屏幕上的示例。<br><span class=\"wn2\">写完信后,请按下方按钮。</span>",exCap:"根据您填写的内容写成的示例信",fold:"前往受理",sendMsg:"辛苦了。\n愿您的话语能顺利传达给今天想起的那个人。\n请到外面办理受理。",count:"{n} 秒后将返回首页",
 },
 ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  s1:"すれ違いざまの香りに、<br>ふと誰かを思い出すことがあります。",
@@ -561,7 +561,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  more:"詳しく見る",pick:"この香りに決める",picked:"この香りに決めました",todo:"詳細は準備中です。",
  delChar:"一文字消す", rLead:"あなたに贈りたい香り", unpick:"選択を解除",loadH:"お手紙を書く準備をしています",helpMsg:"問題が起きたら、<br>外にいるスタッフをお呼びください。",ok:"OK",loadM:["便箋を選んでいます", "万年筆のペン先を選んでいます", "インクを入れています"], signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
  rTitle:"受付票",rStamp:"受取",rFoot:"伝えられなかった言葉をお預かりしました。<br>スタッフに受付票をお見せください。",
- writeNote:"手前にある便箋を選んで、どんな言葉を書くか考えてみてください。<br>思いつかないときは、あなたが選んだ内容で作った例をご覧ください。<br><span class=\"wn2\">書き終えたら、下のボタンを押してください。</span>",exCap:"入力内容から書いた、手紙の例です",fold:"受付へ進む",sendMsg:"おつかれさまでした。\n今日思い浮かべたあの人に、あなたの言葉が届きますように。\n外に出て、受付をお願いします。",count:"{n}秒後に最初の画面に戻ります",
+ writeNote:"手前にある便箋を選んで、今思い浮かんだ人に伝えたい言葉を書いてください。<br>思いつかないときは、画面の例をちらっと見ても大丈夫です。<br><span class=\"wn2\">書き終えたら、下のボタンを押してください。</span>",exCap:"入力内容から書いた、手紙の例です",fold:"受付へ進む",sendMsg:"おつかれさまでした。\n今日思い浮かべたあの人に、あなたの言葉が届きますように。\n外に出て、受付をお願いします。",count:"{n}秒後に最初の画面に戻ります",
 }
 };
 let lang = 'ko';
@@ -964,17 +964,17 @@ const LT = {
 },
 "SJ": {
 "ko": [
-"고맙다는 말, 꼭 전하고 싶었어요.",
-"늘 마음속으로 응원하고 있었어요.",
-"진심으로 축하한다는 말 전하고 싶었어요.",
+"그동안 늘 고마웠어요.",
+"늘 마음속으로 응원하고 있어요.",
+"진심으로 축하해요.",
 "잘 지내는지 늘 궁금했어요.",
-"미안하다는 말, 꼭 전하고 싶었어요.",
-"보고 싶다는 말, 꼭 전하고 싶었어요.",
-"고생 많았다고, 괜찮다고 말해주고 싶었어요.",
-"사랑한다는 말, 꼭 전하고 싶었어요.",
-"당신이 자랑스럽다는 말, 전하고 싶었어요.",
+"그때 미안했어요.",
+"많이 보고 싶었어요.",
+"고생 많았어요, 이제 괜찮아요.",
+"당신을 참 많이 사랑해요.",
+"당신이 참 자랑스러워요.",
 "이제는 마음 풀고 편하게 이야기하고 싶어요.",
-"함께한 시간이 소중한 기억이라 전하고 싶었어요."
+"함께한 시간은 소중한 추억이에요."
 ],
 "en": [
 "I always wanted to say thank you.",
@@ -1205,16 +1205,18 @@ function letterLines(L, st){
   else if(wi.length === 1) body.push(wt.one.replace('{A}', LT.WF[L][wi[0]]));
   else if(wiT) body.push(fill(wt.free, wiT));
   const sc = st.scent && LT.SCD[st.scent];
-  if(sc){ tail.push(LT.SCF[L]); tail.push(LT.SCT[L].replace('{desc}', sc[L])); }
+  if(sc){ tail.push('P.S. ' + LT.SCF[L]); tail.push(LT.SCT[L].replace('{desc}', sc[L])); }
   return {lines: body.concat(tail), nBody: body.length};
 }
 window.__letterLines = letterLines;
 function buildExample(){
   const LL = letterLines(lang, state), lines = LL.lines;
   const box = $('#exLines'); box.innerHTML = '';
-  lines.forEach((t, i) => { const d = document.createElement('div'); d.className = 'ln' + (i >= LL.nBody ? ' tl' + (i === LL.nBody ? ' tl1' : '') : ''); d.innerHTML = '<i class="rule"></i><span class="tx">' + esc(t) + '</span>'; box.appendChild(d); });
+  const mkLn = (t, i) => { const d = document.createElement('div'); d.className = 'ln' + (i >= LL.nBody ? ' tl' + (i === LL.nBody ? ' tl1' : '') : ''); d.innerHTML = '<i class="rule"></i><span class="tx">' + esc(t) + '</span>'; return d; };
+  lines.forEach((t, i) => { if(i < LL.nBody) box.appendChild(mkLn(t, i)); });
   const g = document.createElement('div'); g.className = 'ln sg';
   g.innerHTML = '<i class="rule"></i><span class="tx">From.</span>' + (state.sign ? '<img src="' + state.sign + '" alt="">' : ''); box.appendChild(g);
+  lines.forEach((t, i) => { if(i >= LL.nBody) box.appendChild(mkLn(t, i)); });   // 향 문구는 서명 아래 추신(P.S.)으로
   const rows = $$('.ln', box);
   /* 한 줄에 다 들어가도록: 본문 줄끼리, 향 문구 줄끼리 같은 비율로 글자 크기를 줄여 맞춤 */
   [rows.filter(r => !r.classList.contains('sg') && !r.classList.contains('tl')), rows.filter(r => r.classList.contains('tl'))].forEach(grp => {
@@ -1223,9 +1225,10 @@ function buildExample(){
   });
   const spread = () => {   // 글줄이 적어 종이 아래가 비면, 줄 사이를 고르게 벌려 여백을 맞춥니다
     rows.forEach(r => { r.style.marginTop = ''; });
+    const sp = rows.filter(r => !r.classList.contains('tl'));
     const sh = $('.exsheet'), cs = getComputedStyle(sh), bot = sh.getBoundingClientRect().bottom - parseFloat(cs.paddingBottom) - parseFloat(cs.fontSize) * 1.2;
     const free = bot - box.getBoundingClientRect().bottom;
-    if(free > 4 && rows.length > 1){ const per = Math.min(free / (rows.length - 1), parseFloat(cs.fontSize) * 1.7); rows.slice(1).forEach(r => { r.style.marginTop = per + 'px'; }); }
+    if(free > 4 && sp.length > 1){ const per = Math.min(free / (sp.length - 1), parseFloat(cs.fontSize) * 1.7); sp.slice(1).forEach(r => { r.style.marginTop = per + 'px'; }); }
   };
   spread(); try{ document.fonts.ready.then(() => { if(cur === 'example') spread(); }); }catch(e){}
   if(!rows[0].animate){ rows.forEach(r => { $('.rule', r).style.transform = 'none'; const tx = $('.tx', r); if(tx){ tx.style.webkitMaskImage = 'none'; tx.style.maskImage = 'none'; } }); const im = $('.sg img', box); if(im) im.style.opacity = 1; return; }
