@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="POST OFFICE">
+<meta name="apple-mobile-web-app-title" content="GIFT ROOMS">
 <meta name="theme-color" content="#141E33">
-<link rel="manifest" href='data:application/manifest+json,{"name":"THE GIFT HOTEL : POST OFFICE","short_name":"POST OFFICE","display":"fullscreen","orientation":"landscape","background_color":"#141E33","theme_color":"#141E33","start_url":"."}'>
-<title>THE GIFT HOTEL : POST OFFICE</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"GIFT ROOMS","short_name":"GIFT ROOMS","display":"fullscreen","orientation":"landscape","background_color":"#141E33","theme_color":"#141E33","start_url":"."}'>
+<title>GIFT ROOMS</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Nanum+Pen+Script&family=Caveat:wght@500;600&family=Ma+Shan+Zheng&family=Yomogi&display=swap">
 <style>
@@ -121,7 +121,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .ctrl .tg{display:flex;align-items:center;justify-content:center;width:2.5em;height:2.5em;padding:0;margin-left:6px;border:1px solid var(--line)}
 .ctrl .tg svg{width:1.3em;height:1.3em;stroke:var(--fg);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body.ovl .ctrl{display:none}
-.ctrl .langs{display:flex;gap:4px}
+.ctrl .langs{display:none!important}
+.lang-t{font:400 clamp(26px,3.4vw,44px) var(--disp);letter-spacing:.04em;margin-bottom:5vh;color:var(--fg)}
+.langpick{display:flex;gap:clamp(12px,1.8vw,22px);flex-wrap:wrap;justify-content:center;max-width:90vw}
+.langpick .chip{padding:.7em 1.7em;font-size:clamp(18px,2.4vw,30px)}
 .ctrl .hp span{font-size:1.15em;font-weight:700;color:var(--fg);line-height:1}
 .help{position:fixed;inset:0;z-index:60;background:rgba(20,30,51,.55);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .help.on{opacity:1;visibility:visible}
@@ -283,6 +286,12 @@ body.l-ja .exsheet{--hw:Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.
 </div>
 <div class="help" id="help"><div class="hbox"><p data-t="helpMsg"></p><button class="btn solid" id="helpOk" data-t="ok"></button></div></div>
 <div id="app">
+
+<!-- 00 언어 선택 (가장 처음 화면) -->
+<section class="screen" data-id="lang">
+  <div class="lang-t fi" style="--d:.1s">Language</div>
+  <div class="langpick fi" style="--d:.5s"><button class="chip" type="button" data-pick="ko">한국어</button><button class="chip" type="button" data-pick="en">English</button><button class="chip" type="button" data-pick="zh">中文</button><button class="chip" type="button" data-pick="ja">日本語</button></div>
+</section>
 
 <!-- 0 홈 -->
 <section class="screen" data-id="home">
@@ -511,7 +520,7 @@ ko:{touch:"화면을 터치해 주세요",touchShort:"터치",
  start:"시작하기",back:"← 이전",next:"다음",
  qto:"누구에게 편지를 전하고 싶나요",qfeel:"어떤 마음 때문에 건네고 싶나요",qwish:"2027년에 그 사람이 이랬으면 좋겠어요",qwhen:"언제 이 편지가 도착했으면 좋겠나요",
  phto:"누군가 떠오르는 사람이 있다면 적어주세요",phfeel:"특별한 이유가 있다면 적어주세요",phwish:"특별한 소망이 있다면 적어주세요",phwhen:"특별한 날이 있다면 적어주세요",
- opts:{to:["가족","오래된 친구","연인","동료, 선후배","오랜만에 떠오른 사람","나 자신"],feeling:["고마움","응원","축하","안부","미안함","그리움","위로","애정"],wish:["푹 쉬었으면","환하게 웃었으면","당당했으면","건강했으면"],when:["오늘 밤","이번 주말","크리스마스","새해 첫날","생일이나 기념일","일상"]},
+ opts:{to:["가족","오래된 친구","연인","동료, 선후배","오랜만에 떠오른 사람","나 자신"],feeling:["고마움","응원","축하","안부","미안함","그리움","위로","애정","자랑스러움","화해","추억","다시 만나요"],wish:["푹 쉬었으면","환하게 웃었으면","당당했으면","건강했으면","돈 많이 벌었으면","사랑 많이 받았으면","하고 싶은 걸 다 해봤으면","마음이 평온했으면"],when:["오늘 밤","이번 주말","크리스마스","새해 첫날","생일이나 기념일","일상"]},
  paperHead:"그 사람에게 전하고 싶은 한두마디를 남겨주세요",undo:"되돌리기",clearAll:"모두 지우기",doneWrite:"다 썼어요",
  sTitle:"6가지 핸드크림의 향을 맡아보고,<br>그 사람에게 전하고 싶은 향을 골라주세요",sSub:"향에 대해 더 자세히 알아보고 싶다면, 아래 ‘자세히 보기’를 눌러주세요",
  more:"자세히 보기",pick:"이 향으로 정할게요",picked:"이 향으로 정했어요",todo:"상세 내용을 준비하고 있어요.",
@@ -529,7 +538,7 @@ en:{touch:"Touch the screen to begin",touchShort:"Touch",
  start:"Start",back:"← Back",next:"Next",
  qto:"Who would you like to write to?",qfeel:"What feeling makes you want to reach out?",qwish:"In 2027, I hope they...",qwhen:"When would you like this letter to arrive?",
  phto:"If someone comes to mind, write it here",phfeel:"If there is a special reason, write it here",phwish:"If you have a special wish, write it here",phwhen:"If there is a special day, write it here",
- opts:{to:["Family","Old friend","Partner","Colleague or senior/junior","Someone I thought of after a long time","Myself"],feeling:["Gratitude","Support","Congratulations","Checking in","Apology","Missing you","Comfort","Affection"],wish:["Get plenty of rest","Smile brightly","Stand tall","Stay healthy"],when:["Tonight","This weekend","Christmas","New Year's Day","A birthday or anniversary","An ordinary day"]},
+ opts:{to:["Family","Old friend","Partner","Colleague or senior/junior","Someone I thought of after a long time","Myself"],feeling:["Gratitude","Support","Congratulations","Checking in","Apology","Missing you","Comfort","Affection","Pride","Making up","Memories","See you soon"],wish:["Get plenty of rest","Smile brightly","Stand tall","Stay healthy","Earn plenty of money","Be loved dearly","Try everything you wish to","Feel at peace"],when:["Tonight","This weekend","Christmas","New Year's Day","A birthday or anniversary","An ordinary day"]},
  paperHead:"Leave a word or two for them",undo:"Undo",clearAll:"Clear all",doneWrite:"Done writing",
  sTitle:"Smell the 6 hand creams,<br>then choose the scent you want to give them",sSub:"To learn more about a scent, tap ‘Details’ below",
  more:"Details",pick:"I'll choose this scent",picked:"Scent chosen",todo:"Details coming soon.",
@@ -547,7 +556,7 @@ zh:{touch:"请触摸屏幕开始",touchShort:"触摸",
  start:"开始",back:"← 返回",next:"下一步",
  qto:"你想把信写给谁?",qfeel:"是出于什么心情想要传达?",qwish:"希望 TA 在 2027 年……",qwhen:"希望这封信什么时候送达?",
  phto:"如果想到了某个人,请写下来",phfeel:"如果有特别的原因,请写下来",phwish:"如果有特别的心愿,请写下来",phwhen:"如果有特别的日子,请写下来",
- opts:{to:["家人","老朋友","恋人","同事、前后辈","许久未想起的人","我自己"],feeling:["感谢","加油","祝贺","问候","抱歉","思念","安慰","爱意"],wish:["好好休息","笑得灿烂","活得堂堂正正","身体健康"],when:["今晚","本周末","圣诞节","新年第一天","生日或纪念日","平常的日子"]},
+ opts:{to:["家人","老朋友","恋人","同事、前后辈","许久未想起的人","我自己"],feeling:["感谢","加油","祝贺","问候","抱歉","思念","安慰","爱意","骄傲","和好","回忆","再相见"],wish:["好好休息","笑得灿烂","活得堂堂正正","身体健康","赚很多钱","被爱包围","做成想做的事","内心平静"],when:["今晚","本周末","圣诞节","新年第一天","生日或纪念日","平常的日子"]},
  paperHead:"请留下想对 TA 说的一两句话",undo:"撤销",clearAll:"全部清除",doneWrite:"写好了",
  sTitle:"闻一闻 6 款护手霜的香气,<br>选出想送给 TA 的香气",sSub:"想进一步了解香气,请点击下方“查看详情”",
  more:"查看详情",pick:"就选这个香气",picked:"已选择此香气",todo:"详情准备中。",
@@ -565,7 +574,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  start:"はじめる",back:"← 戻る",next:"次へ",
  qto:"誰に手紙を届けたいですか？",qfeel:"どんな気持ちから届けたいですか？",qwish:"2027年には、その人にこうなってほしい",qwhen:"この手紙をいつ届けたいですか？",
  phto:"思い浮かぶ人がいれば書いてください",phfeel:"特別な理由があれば書いてください",phwish:"特別な願いがあれば書いてください",phwhen:"特別な日があれば書いてください",
- opts:{to:["家族","古い友人","恋人","同僚・先輩後輩","久しぶりに思い出した人","自分自身"],feeling:["感謝","応援","お祝い","安否","ごめんね","恋しさ","慰め","愛情"],wish:["ゆっくり休めますように","明るく笑えますように","堂々としていられますように","健康でいられますように"],when:["今夜","今週末","クリスマス","元日","誕生日や記念日","何気ない日常"]},
+ opts:{to:["家族","古い友人","恋人","同僚・先輩後輩","久しぶりに思い出した人","自分自身"],feeling:["感謝","応援","お祝い","安否","ごめんね","恋しさ","慰め","愛情","誇らしさ","仲直り","思い出","また会おう"],wish:["ゆっくり休めますように","明るく笑えますように","堂々としていられますように","健康でいられますように","たくさん稼げますように","たっぷり愛されますように","やりたいことを全部やれますように","心穏やかでいられますように"],when:["今夜","今週末","クリスマス","元日","誕生日や記念日","何気ない日常"]},
  paperHead:"その人に伝えたい言葉を一言二言残してください",undo:"元に戻す",clearAll:"すべて消す",doneWrite:"書き終えました",
  sTitle:"6種類のハンドクリームの香りを試して、<br>その人に贈りたい香りを選んでください",sSub:"香りについて詳しく知りたい方は、下の「詳しく見る」をタップしてください",
  more:"詳しく見る",pick:"この香りに決める",picked:"この香りに決めました",todo:"詳細は準備中です。",
@@ -578,7 +587,7 @@ let lang = 'ko';
 
 const state = fresh();
 function fresh(){ return {to:[],toText:'',feeling:[],feelingText:'',wish:[],wishText:'',when:[],whenText:'',scent:null,sign:null,no:null,date:null,rid:null}; }
-let cur = 'home', busy = false, idleT;
+let cur = 'lang', busy = false, idleT;
 
 
 /* ---------- 로고 손글씨 애니메이션 (획 중심선 마스크) ---------- */
@@ -663,6 +672,14 @@ QS.forEach(sec => {
   const apply = () => { state[key+'Text'] = inp.value.trim(); wrap.classList.toggle('has', inp.value.length > 0); syncQ(sec); poke(); };
   inp.addEventListener('input', () => { if(inp.value !== sec._h[sec._h.length-1]) sec._h.push(inp.value); apply(); });
   $('[data-uundo]', sec).addEventListener('click', () => { if(sec._h.length > 1){ sec._h.pop(); inp.value = sec._h[sec._h.length-1]; apply(); } });
+});
+
+/* 직접 입력칸: 칸 아무 데나 누르면 키보드, Enter(완료)를 누르면 키보드 닫기 */
+QS.forEach(sec => {
+  const inp = $('.free', sec), wrap = sec._wrap;
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); } });
+  inp.addEventListener('blur', () => setTimeout(() => window.scrollTo(0,0), 60));
+  wrap.addEventListener('click', e => { if(e.target.closest('[data-uundo]') || e.target === inp) return; inp.focus(); });
 });
 
 let penSeen = false;
@@ -933,7 +950,11 @@ const LT = {
 "그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 미안하다는 말을 전하고 싶었어요.",
 "그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 보고 싶다는 말을 전하고 싶었어요.",
 "그동안 말로 다 하지 못했지만, 고생 많았다고, 괜찮다고 꼭 말해주고 싶었어요.",
-"그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 사랑한다는 말을 전하고 싶었어요."
+"그동안 말로 다 하지 못했지만, 늘 마음 한켠에 두고 있던 사랑한다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 당신이 얼마나 자랑스러운지 꼭 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 이제는 마음을 풀고 다시 편하게 이야기하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 함께했던 시간이 지금도 소중한 기억으로 남아 있다는 말을 전하고 싶었어요.",
+"그동안 말로 다 하지 못했지만, 우리 조만간 꼭 다시 만나자는 말을 전하고 싶었어요."
 ],
 "en": [
 "Though I could never say it fully out loud, I wanted to tell you the thank-you I have always kept in a corner of my heart.",
@@ -943,7 +964,11 @@ const LT = {
 "Though I could never say it fully out loud, I wanted to tell you the apology I have always kept in a corner of my heart.",
 "Though I could never say it fully out loud, I wanted to tell you how much I have been missing you.",
 "Though I could never say it fully out loud, I wanted to tell you that you have done so well, and that it is okay.",
-"Though I could never say it fully out loud, I wanted to tell you the love I have always kept in a corner of my heart."
+"Though I could never say it fully out loud, I wanted to tell you the love I have always kept in a corner of my heart.",
+"Though I could never say it fully out loud, I wanted you to know how proud I am of you.",
+"Though I could never say it fully out loud, I wanted to reach out and make things right between us again.",
+"Though I could never say it fully out loud, I wanted to tell you that the time we shared is still a precious memory to me.",
+"Though I could never say it fully out loud, I wanted to say that we should really see each other again soon."
 ],
 "zh": [
 "虽然一直没能好好说出口,但我始终把一句谢谢放在心里,想对你说。",
@@ -953,7 +978,11 @@ const LT = {
 "虽然一直没能好好说出口,但我想对你说那句一直放在心里的对不起。",
 "虽然一直没能好好说出口,但我想告诉你,我一直很想念你。",
 "虽然一直没能好好说出口,但我想对你说,辛苦了,没关系的。",
-"虽然一直没能好好说出口,但我想对你说那句一直放在心里的我爱你。"
+"虽然一直没能好好说出口,但我想对你说那句一直放在心里的我爱你。",
+"虽然一直没能好好说出口,但我想告诉你,我真的为你感到骄傲。",
+"虽然一直没能好好说出口,但我想放下心结,和你重新好好聊聊。",
+"虽然一直没能好好说出口,但我想告诉你,我们一起度过的时光,至今仍是我珍贵的回忆。",
+"虽然一直没能好好说出口,但我想说,我们改天一定要再见面。"
 ],
 "ja": [
 "今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「ありがとう」を伝えたくて。",
@@ -963,7 +992,11 @@ const LT = {
 "今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「ごめんね」を伝えたくて。",
 "今まで言葉にできなかったけれど、ずっと心の片隅にあった「会いたい」を伝えたくて。",
 "今まで言葉にできなかったけれど、「お疲れさま、大丈夫だよ」と伝えたくて。",
-"今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「大好きだよ」を伝えたくて。"
+"今まで言葉にできなかったけれど、ずっと心の片隅に置いていた「大好きだよ」を伝えたくて。",
+"今まで言葉にできなかったけれど、あなたがどれほど誇らしいか、ちゃんと伝えたくて。",
+"今まで言葉にできなかったけれど、もう一度、気軽に話せる仲に戻りたくて。",
+"今まで言葉にできなかったけれど、一緒に過ごした時間は今も大切な思い出だと伝えたくて。",
+"今まで言葉にできなかったけれど、近いうちにまた会おうと伝えたくて。"
 ]
 },
 "SJF": {
@@ -977,25 +1010,41 @@ const LT = {
 "푹 쉬고",
 "환하게 웃고",
 "당당하고",
-"건강하고"
+"건강하고",
+"돈 많이 벌고",
+"사랑을 듬뿍 받고",
+"하고 싶은 걸 다 해보고",
+"마음이 평온하고"
 ],
 "en": [
 "get plenty of rest",
 "smile brightly",
 "stand tall",
-"stay healthy"
+"stay healthy",
+"earn plenty of money",
+"be loved dearly",
+"try everything you wish to",
+"feel at peace"
 ],
 "zh": [
 "好好休息",
 "笑得灿烂",
 "活得堂堂正正",
-"身体健康"
+"身体健康",
+"赚很多钱",
+"被爱包围",
+"做成想做的事",
+"内心平静"
 ],
 "ja": [
 "ゆっくり休めて",
 "明るく笑えて",
 "堂々としていられて",
-"健康でいられて"
+"健康でいられて",
+"たくさん稼げて",
+"たっぷり愛されて",
+"やりたいことを全部やれて",
+"心穏やかでいられて"
 ]
 },
 "WF": {
@@ -1003,25 +1052,41 @@ const LT = {
 "푹 쉬었으면",
 "환하게 웃었으면",
 "당당했으면",
-"건강했으면"
+"건강했으면",
+"돈 많이 벌었으면",
+"사랑을 듬뿍 받았으면",
+"하고 싶은 걸 다 해봤으면",
+"마음이 평온했으면"
 ],
 "en": [
 "get plenty of rest",
 "smile brightly",
 "stand tall",
-"stay healthy"
+"stay healthy",
+"earn plenty of money",
+"be loved dearly",
+"try everything you wish to",
+"feel at peace"
 ],
 "zh": [
 "好好休息",
 "笑得灿烂",
 "活得堂堂正正",
-"身体健康"
+"身体健康",
+"赚很多钱",
+"被爱包围",
+"做成想做的事",
+"内心平静"
 ],
 "ja": [
 "ゆっくり休めますように",
 "明るく笑えますように",
 "堂々としていられますように",
-"健康でいられますように"
+"健康でいられますように",
+"たくさん稼げますように",
+"たっぷり愛されますように",
+"やりたいことを全部やれますように",
+"心穏やかでいられますように"
 ]
 },
 "WT": {
@@ -1129,10 +1194,10 @@ function letterLines(L, st){
   const sd = pick('when', 6)[0], sdT = free('when');
   out.push(sd != null ? LT.SD[L][sd] : (sdT ? fill(LT.SDF[L], sdT) : LT.SD[L][5]));
   /* SUBJECT */
-  const sj = pick('feeling', 8)[0], sjT = free('feeling');
+  const sj = pick('feeling', 12)[0], sjT = free('feeling');
   out.push(sj != null ? LT.SJ[L][sj] : (sjT ? fill(LT.SJF[L], sjT) : LT.SJ[L][3]));
   /* WISH (최대 2개) */
-  const wi = pick('wish', 4).slice(0, 2), wiT = free('wish'), wt = LT.WT[L];
+  const wi = pick('wish', 8).slice(0, 2), wiT = free('wish'), wt = LT.WT[L];
   if(wi.length === 2) out.push(wt.two.replace('{A}', LT.WC[L][wi[0]]).replace('{B}', LT.WF[L][wi[1]]));
   else if(wi.length === 1) out.push(wt.one.replace('{A}', LT.WF[L][wi[0]]));
   else if(wiT) out.push(fill(wt.free, wiT));
@@ -1169,7 +1234,7 @@ function resetSend(){
   sendTok++; sendState = 0;
   ['#exBar','#eBack','#eFlapW','#eFront','#eSeal','#sendMsg','.exsheet','#eFlap'].forEach(q => { const e = $(q); if(!e) return; e.getAnimations().forEach(a => { if(!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel(); }); });
   ['#eBack','#eFlapW','#eFront','#eSeal'].forEach(q => $(q).style.opacity = 0);
-  $$('#eSeal svg').forEach(e => { e.getAnimations().forEach(a => a.cancel()); e.style.opacity = ''; });
+  $$('#eSeal svg').forEach(e => { e.getAnimations().forEach(a => a.cancel()); e.style.opacity = ''; e.style.display = ''; });
   const sm = $('#sendMsg'); sm.style.opacity = 0; sm.style.visibility = 'hidden';
   const fb = $('#foldbox'); if(fb) fb.remove(); $('.exsheet').style.visibility = ''; $('.exsheet').classList.remove('folding'); $('#exBar').style.visibility = ''; $('#exBar').style.opacity = '';
   $('#foldBtn').disabled = false; $('.excap').style.opacity = '';
@@ -1217,18 +1282,11 @@ async function sendLetter(){
   fl.style.zIndex = 4; $('#eFlap').animate([{background:'#d3cab5'},{background:'#d3cab5',offset:.5},{background:'#f5f0e4'}], {duration:850, fill:'forwards'});
   await A(fl, [{transform:'perspective(1400px) rotateX(180deg)'},{transform:'perspective(1400px) rotateX(0deg)'}], {duration:850, easing:'ease-in-out'}); if(!alive()) return;
   await wait(200); if(!alive()) return;
-  // 5 실링왁스: 왁스가 떨어져 퍼지고 → 도장이 내려와 눌리고 → 도장이 올라가며 자국이 남는다
+  // 5 실링왁스: 찍는 동작 없이, 왁스 스티커가 봉투 위에 살짝 내려앉아 붙는다
   const sl = $('#eSeal'), sW = $('.sw', sl), sM = $('.sm', sl), sS = $('.ss', sl);
-  sl.style.opacity = 1;
-  await A(sW, [{opacity:0,transform:'translateY(-16px) scale(.18)'},{opacity:1,transform:'translateY(0) scale(.6,.52)',offset:.28},{opacity:1,transform:'scale(1.08,1.04)',offset:.7},{opacity:1,transform:'scale(1)'}], {duration:850, easing:'ease-out'}); if(!alive()) return;
-  await wait(100); if(!alive()) return;
-  A(sS, [{opacity:0,transform:'scale(1.8)',filter:'drop-shadow(0 26px 14px rgba(0,0,0,.3))'},{opacity:1,transform:'scale(1)',filter:'drop-shadow(0 2px 3px rgba(0,0,0,.5))'}], {duration:560, easing:'cubic-bezier(.55,0,.9,.6)'});
-  await wait(540); if(!alive()) return;
-  A(sW, [{transform:'scale(1)'},{transform:'scale(1.055)',offset:.35},{transform:'scale(1)'}], {duration:460, easing:'ease-out'});
-  A(sM, [{opacity:0},{opacity:1}], {duration:320});
-  await wait(560); if(!alive()) return;
-  await A(sS, [{opacity:1,transform:'scale(1)',filter:'drop-shadow(0 2px 3px rgba(0,0,0,.5))'},{opacity:0,transform:'scale(1.6)',filter:'drop-shadow(0 24px 12px rgba(0,0,0,.22))'}], {duration:540, easing:'ease-in'}); if(!alive()) return;
-  await wait(450); if(!alive()) return;
+  sS.style.display = 'none'; sW.style.opacity = 1; sM.style.opacity = 1;
+  await A(sl, [{opacity:0,transform:'translateY(-12px) scale(1.14) rotate(-5deg)',filter:'drop-shadow(0 16px 9px rgba(0,0,0,.25))'},{opacity:1,transform:'translateY(0) scale(.97) rotate(0deg)',filter:'drop-shadow(0 3px 3px rgba(0,0,0,.3))',offset:.72},{opacity:1,transform:'none',filter:'drop-shadow(0 0 0 rgba(0,0,0,0))'}], {duration:760, easing:'cubic-bezier(.25,.7,.3,1)'}); if(!alive()) return;
+  await wait(650); if(!alive()) return;
   // 6 안내 문구 + 30초 카운트
   const sm = $('#sendMsg'); sm.style.top = (Sy - br.top + Eh/2 + br.height*.05) + 'px'; sm.style.visibility = 'visible';
   A(sm, [{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}], {duration:900});
@@ -1325,10 +1383,11 @@ function reset(){
   $$('.free').forEach(i => i.value = ''); QS.forEach(sec => { sec._h = ['']; sec._wrap.classList.remove('has'); });
   lang = 'ko'; applyLang();
   $('#finish').disabled = true;
-  go('home');
+  try{ resetSend(); }catch(e){}   // 보내기 화면의 안내 문구·버튼이 다음 손님 화면 위에 남아 눌리는 일이 없게
+  go('lang');
 }
 /* 5분 동안 터치가 없으면 처음으로 */
-function poke(){ clearTimeout(idleT); idleT = setTimeout(() => { if(cur !== 'home' && cur !== 'receipt' && cur !== 'loading') reset(); }, 5*60*1000); }
+function poke(){ clearTimeout(idleT); idleT = setTimeout(() => { if(cur !== 'lang' && cur !== 'home' && cur !== 'receipt' && cur !== 'loading') reset(); }, 5*60*1000); }
 ['pointerdown','keydown'].forEach(ev => document.addEventListener(ev, poke, true));
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2600); }
 
@@ -1352,8 +1411,8 @@ $('#helpOk').addEventListener('click', () => $('#help').classList.remove('on'));
 $('#help').addEventListener('click', e => { if(e.target.id === 'help') $('#help').classList.remove('on'); });
 document.addEventListener('gesturestart', e => e.preventDefault());
 applyLang();
-writeLogo(byId('home'), 500);
-byId('home').classList.add('active');
+byId('lang').classList.add('active');
+$$('[data-pick]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if(busy || cur !== 'lang') return; lang = b.dataset.pick; applyLang(); go('home'); }));
 window.__writeLogo = writeLogo; window.__go = go; window.__state = state; // 테스트용
 })();
 </script>
