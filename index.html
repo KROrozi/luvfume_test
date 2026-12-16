@@ -42,6 +42,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 .logo{width:min(78vw,780px);height:auto;display:block}
 .sentence{font-size:clamp(22px,3.3vw,46px);font-weight:500;line-height:1.6;text-align:center;letter-spacing:-.01em;max-width:18em;word-break:keep-all}
 /* guide */
+/* South Amsterdam 은 대문자 전용 서체 → 이 서체를 쓰는 모든 영문은 대문자로 */
+.disp,.steps b,.q-en,.sig-card .x,.lang-t,.arch .aname,.arch .abrand,.sname,.d-name{text-transform:uppercase}
 .disp{font-family:var(--disp);letter-spacing:.04em}
 .g-title{font-size:clamp(26px,4vw,52px);text-align:center;line-height:1.15}
 .g-sub{font-size:clamp(16px,2vw,26px);font-weight:600;margin:calc(2.2*var(--vh)) 0 calc(4*var(--vh));color:var(--gray);letter-spacing:.2em;text-align:center}
@@ -293,6 +295,7 @@ body.l-ja .exsheet{--hw:Yomogi,"Noto Sans JP",cursive;font-size:calc(var(--sw)*.
 <section class="screen" data-id="lang">
   <div class="lang-t fi" style="--d:.1s">Language</div>
   <div class="langpick fi" style="--d:.5s"><button class="chip" type="button" data-pick="ko">한국어</button><button class="chip" type="button" data-pick="en">English</button><button class="chip" type="button" data-pick="zh">中文</button><button class="chip" type="button" data-pick="ja">日本語</button></div>
+  <div class="fi" style="--d:.9s;margin-top:calc(5*var(--vh))"><button class="btn solid" type="button" id="langStart" disabled>Start</button></div>
 </section>
 
 <!-- 0 홈 -->
@@ -806,13 +809,13 @@ function stampSvg(s){
    <text font-family="South Amsterdam DEMO, Baskervville, serif" font-size="17" letter-spacing="2.6" fill="#141E33" stroke="none" text-anchor="middle"><textPath href="#arc${s.id}" startOffset="50%">LEAVE A SCENT IN MEMORY</textPath></text>
    <text x="150" y="166" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="34" letter-spacing="1" fill="#141E33" stroke="none" text-anchor="middle">LUVFUME</text>
    <rect x="58" y="184" width="184" height="24"/><circle cx="70" cy="196" r="2.4"/><circle cx="230" cy="196" r="2.4"/>
-   <text x="150" y="201" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="13" fill="#141E33" stroke="none" text-anchor="middle">${esc(name)}</text>
+   <text x="150" y="201" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="13" fill="#141E33" stroke="none" text-anchor="middle">${esc(name).toUpperCase()}</text>
    <rect x="22" y="184" width="14" height="86"/><rect x="264" y="184" width="14" height="86"/>
    <rect x="58" y="214" width="88" height="56"/><rect x="152" y="214" width="90" height="56"/>
    <text x="102" y="232" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="9" fill="#141E33" stroke="none" text-anchor="middle">SCENE</text>
-   <text x="102" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="#141E33" stroke="none" text-anchor="middle">${esc(scene)}</text>
+   <text x="102" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="#141E33" stroke="none" text-anchor="middle">${esc(scene).toUpperCase()}</text>
    <text x="197" y="232" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="9" fill="#141E33" stroke="none" text-anchor="middle">FRAGRANCE</text>
-   <text x="197" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="#141E33" stroke="none" text-anchor="middle">${esc(no)}</text></svg>`;
+   <text x="197" y="256" font-family="South Amsterdam DEMO, Baskervville, serif" font-size="19" fill="#141E33" stroke="none" text-anchor="middle">${esc(no).toUpperCase()}</text></svg>`;
 }
 const arches = $('#arches');
 SCENTS.forEach(s => {
@@ -1396,6 +1399,7 @@ $('#countBtn').addEventListener('click', () => reset());
 function reset(){
   cancelAnimationFrame(loadRaf); clearInterval(countT);
   Object.assign(state, fresh()); sigList = [];
+  $$('[data-pick]').forEach(c => c.classList.remove('on')); { const ls = $('#langStart'); ls.disabled = true; ls.textContent = 'Start'; }
   arches.classList.remove('has'); $$('.arch', arches).forEach(a => a.classList.remove('sel')); $('#scentNext').disabled = true; closeDetail();
   $$('.free').forEach(i => i.value = ''); QS.forEach(sec => { sec._h = ['']; sec._wrap.classList.remove('has'); });
   lang = 'ko'; applyLang();
@@ -1429,7 +1433,8 @@ $('#help').addEventListener('click', e => { if(e.target.id === 'help') $('#help'
 document.addEventListener('gesturestart', e => e.preventDefault());
 applyLang();
 byId('lang').classList.add('active');
-$$('[data-pick]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if(busy || cur !== 'lang') return; lang = b.dataset.pick; applyLang(); go('home'); }));
+$$('[data-pick]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if(busy || cur !== 'lang') return; lang = b.dataset.pick; applyLang(); $$('[data-pick]').forEach(c => c.classList.toggle('on', c === b)); const ls = $('#langStart'); ls.textContent = T[lang].start; ls.disabled = false; }));
+$('#langStart').addEventListener('click', e => { e.stopPropagation(); if(busy || cur !== 'lang' || $('#langStart').disabled) return; go('home'); });
 window.__writeLogo = writeLogo; window.__go = go; window.__state = state; // 테스트용
 })();
 </script>
