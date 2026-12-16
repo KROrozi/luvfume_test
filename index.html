@@ -14,17 +14,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Nanum+Pen+Script&family=Caveat:wght@500;600&family=Ma+Shan+Zheng&family=Yomogi&display=swap">
 <style>
 :root{--vh:1vh}
+/* 한글 서체 Pretendard: fonts/ 폴더의 파일을 먼저 사용 (인터넷 CDN 은 대체용) */
+@font-face{font-family:"PretendardLocal";font-weight:400;font-display:swap;src:url("fonts/Pretendard-Regular.woff2") format("woff2")}
+@font-face{font-family:"PretendardLocal";font-weight:500;font-display:swap;src:url("fonts/Pretendard-Medium.woff2") format("woff2")}
+@font-face{font-family:"PretendardLocal";font-weight:600;font-display:swap;src:url("fonts/Pretendard-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"PretendardLocal";font-weight:700;font-display:swap;src:url("fonts/Pretendard-Bold.woff2") format("woff2")}
 /* 영문 서체: South Amsterdam DEMO 파일을 같은 폴더에 SouthAmsterdam.woff2 로 넣으면 자동 적용됩니다.
    없으면 Baskervville → serif 순서로 대체됩니다. */
-@font-face{font-family:"South Amsterdam DEMO";src:local("South Amsterdam DEMO"),local("South Amsterdam"),url("SouthAmsterdam.woff2") format("woff2"),url("SouthAmsterdam.otf") format("opentype"),url("SouthAmsterdam.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"South Amsterdam DEMO";src:url("fonts/SouthAmsterdam.ttf") format("truetype"),local("South Amsterdam DEMO"),local("South Amsterdam"),url("SouthAmsterdam.woff2") format("woff2"),url("SouthAmsterdam.otf") format("opentype"),url("SouthAmsterdam.ttf") format("truetype");font-display:swap}
 :root{--navy:#141E33;--fg:#141E33;--gray:#8A909E;--line:#C9CDD6;--bg:#fff;
  --disp:"South Amsterdam DEMO","Baskervville",Georgia,serif;
- --sans:Pretendard,-apple-system,"Noto Sans KR",sans-serif}
+ --sans:PretendardLocal,Pretendard,-apple-system,"Noto Sans KR",sans-serif}
 body.rcpt{--fg:#fff;--bg:#141E33;--gray:#aab1c3;--line:#33405c}
 body.rcpt .ctrl{display:none}
 body.dk{--fg:#fff;--bg:#141E33;--gray:#aab1c3;--line:#33405c}
-body.l-zh{--sans:Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif}
-body.l-ja{--sans:Pretendard,"Noto Sans JP","Noto Sans KR",sans-serif}
+body.l-zh{--sans:PretendardLocal,Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif}
+body.l-ja{--sans:PretendardLocal,Pretendard,"Noto Sans JP","Noto Sans KR",sans-serif}
 body.l-en .sentence,body.l-zh .sentence,body.l-ja .sentence,body.l-en .steps li,body.l-zh .steps li,body.l-ja .steps li,body.l-en .q-ko,body.l-zh .q-ko,body.l-ja .q-ko,body.l-en .s-title,body.l-zh .s-title,body.l-ja .s-title,body.l-en .d-lines,body.l-zh .d-lines,body.l-ja .d-lines,body.l-en #receipt .it div,body.l-zh #receipt .it div,body.l-ja #receipt .it div,body.l-en #receipt .foot p,body.l-zh #receipt .foot p,body.l-ja #receipt .foot p{word-break:normal;line-break:strict}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow:hidden;
