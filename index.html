@@ -144,6 +144,7 @@ body.ovl .ctrl{display:none}
 .help{position:fixed;inset:0;z-index:60;background:rgba(20,30,51,.55);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .help.on{opacity:1;visibility:visible}
 .hbox{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:26px;padding:calc(5*var(--vh)) 5vw calc(4*var(--vh));width:min(560px,86vw);text-align:center}
+.hbtns{display:flex;gap:14px;justify-content:center}
 .hbox p{font-size:clamp(18px,2.3vw,30px);font-weight:600;line-height:1.6;margin:0 0 calc(3.4*var(--vh));word-break:keep-all}
 body.nothome .ctrl .langs{display:none}
 body.sdark .ctrl button{color:#aab1c3}body.sdark .ctrl button.on{color:#fff;background:rgba(255,255,255,.14)}body.sdark .ctrl .tg{border-color:#3a4560}body.sdark .ctrl .tg svg{stroke:#fff}
@@ -310,7 +311,7 @@ body.l-ja .exlines .sg .tx,body.l-zh .exlines .sg .tx{font-family:Caveat,"Segoe 
   <span class="langs"><button data-lang="ko" class="on">한국어</button><button data-lang="en">EN</button><button data-lang="zh">中文</button><button data-lang="ja">日本語</button></span>
   <button class="tg hp" id="helpBtn" aria-label="help"><span>?</span></button>
 </div>
-<div class="help" id="help"><div class="hbox"><p data-t="helpMsg"></p><button class="btn solid" id="helpOk" data-t="ok"></button></div></div>
+<div class="help" id="help"><div class="hbox"><p data-t="helpMsg"></p><div class="hbtns"><button class="btn solid" id="helpOk" data-t="ok"></button><button class="btn" id="helpHome" data-t="toStart"></button></div></div></div>
 <div id="app">
 
 <!-- 00 언어 선택 (가장 처음 화면) -->
@@ -505,7 +506,7 @@ ko:{touch:"화면을 터치해 주세요",touchShort:"터치",
  paperHead:"그 사람에게 전하고 싶은 한두마디를 남겨주세요",undo:"되돌리기",clearAll:"모두 지우기",doneWrite:"다 썼어요",
  sTitle:"6가지 핸드크림의 향을 맡아보고,<br>그 사람에게 전하고 싶은 향을 골라주세요",sSub:"향에 대해 더 자세히 알아보고 싶다면, 아래 ‘자세히 보기’를 눌러주세요",
  more:"자세히 보기",pick:"이 향으로 정할게요",picked:"이 향으로 정했어요",todo:"상세 내용을 준비하고 있어요.",
- delChar:"한 글자 지우기", rLead:"당신에게 전하고 싶은 향", unpick:"선택 해제",loadH:"편지 쓸 준비를 하는 중",helpMsg:"문제가 생기면<br>밖에 있는 안내원을 불러주세요",ok:"확인",loadM:["편지지를 고르고 있어요", "만년필 펜촉을 고르고 있어요", "잉크를 채우고 있어요"], signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
+ delChar:"한 글자 지우기", rLead:"당신에게 전하고 싶은 향", unpick:"선택 해제",loadH:"편지 쓸 준비를 하는 중",helpMsg:"문제가 생기면<br>밖에 있는 안내원을 불러주세요",ok:"확인",toStart:"처음으로 가기",loadM:["편지지를 고르고 있어요", "만년필 펜촉을 고르고 있어요", "잉크를 채우고 있어요"], signTitle:"마지막으로 서명해 주세요",signCap:"서명은 접수증에 함께 인쇄됩니다",redo:"다시 쓰기",submit:"접수하기",
  rTitle:"접수증",rStamp:"수령",rFoot:"전하지 못한 말을 대신 접수했습니다.<br>안내원에게 접수증을 보여주세요.",
  writeNote:"앞쪽에 놓인 편지지를 고르고, 지금 떠오른 사람에게 쓰고 싶은 말들을 적어주세요.<br>생각이 잘 나지 않는다면, 화면 속 예시를 흘낏 봐도 괜찮아요.<br><span class=\"wn2\">편지를 다 적으면 아래 버튼을 눌러주세요.</span>",exCap:"입력하신 내용으로 쓴 예시 편지예요",fold:"접수하러 가기",sendMsg:"고생하셨습니다.\n오늘 떠올린 그 사람에게\n당신의 말이 잘 전달되길 바랍니다.\n밖으로 나가서 접수해주세요.",count:"{n}초 뒤에 첫 화면으로 돌아갑니다",
 },
@@ -523,7 +524,7 @@ en:{touch:"Touch the screen to begin",touchShort:"Touch",
  paperHead:"Leave a word or two for them",undo:"Undo",clearAll:"Clear all",doneWrite:"Done writing",
  sTitle:"Smell the 6 hand creams,<br>then choose the scent you want to give them",sSub:"To learn more about a scent, tap ‘Details’ below",
  more:"Details",pick:"I'll choose this scent",picked:"Scent chosen",todo:"Details coming soon.",
- delChar:"Delete a character", rLead:"A scent to give you", unpick:"Deselect",loadH:"Getting ready to write",helpMsg:"If something goes wrong,<br>please call the staff outside.",ok:"OK",loadM:["Choosing your letter paper", "Picking a fountain-pen nib", "Filling the pen with ink"], signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
+ delChar:"Delete a character", rLead:"A scent to give you", unpick:"Deselect",loadH:"Getting ready to write",helpMsg:"If something goes wrong,<br>please call the staff outside.",ok:"OK",toStart:"Back to start",loadM:["Choosing your letter paper", "Picking a fountain-pen nib", "Filling the pen with ink"], signTitle:"Lastly, please sign",signCap:"Your signature will be printed on the receipt",redo:"Redo",submit:"Submit",
  rTitle:"RECEIPT",rStamp:"Received",rFoot:"We have received the words you couldn't say.<br>Please show this receipt to the staff.",
  writeNote:"Pick a letter paper from the front and write what you want to say to the person on your mind.<br>If nothing comes to you, feel free to glance at the sample on screen.<br><span class=\"wn2\">When you have finished writing, press the button below.</span>",exCap:"A sample letter written from your answers",fold:"Go to check-in",sendMsg:"Thank you for your effort.\nI hope your words reach the person you thought of today.\nPlease head outside to check in your letter.",count:"Returning to the start screen in {n} seconds",
 },
@@ -541,7 +542,7 @@ zh:{touch:"请触摸屏幕开始",touchShort:"触摸",
  paperHead:"请留下想对 TA 说的一两句话",undo:"撤销",clearAll:"全部清除",doneWrite:"写好了",
  sTitle:"闻一闻 6 款护手霜的香气,<br>选出想送给 TA 的香气",sSub:"想进一步了解香气,请点击下方“查看详情”",
  more:"查看详情",pick:"就选这个香气",picked:"已选择此香气",todo:"详情准备中。",
- delChar:"删除一个字", rLead:"想送给你的香气", unpick:"取消选择",loadH:"正在准备写信",helpMsg:"如遇问题,<br>请呼叫外面的工作人员。",ok:"好的",loadM:["正在挑选信纸", "正在挑选钢笔笔尖", "正在为钢笔吸满墨水"], signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
+ delChar:"删除一个字", rLead:"想送给你的香气", unpick:"取消选择",loadH:"正在准备写信",helpMsg:"如遇问题,<br>请呼叫外面的工作人员。",ok:"好的",toStart:"回到开头",loadM:["正在挑选信纸", "正在挑选钢笔笔尖", "正在为钢笔吸满墨水"], signTitle:"最后请在此签名",signCap:"签名将一并打印在受理单上",redo:"重写",submit:"提交受理",
  rTitle:"受理单",rStamp:"已领取",rFoot:"没能说出口的话,我们已代为受理。<br>请向工作人员出示此受理单。",
  writeNote:"请在前方选一张信纸,写下想对此刻想起的那个人说的话。<br>如果想不出来,不妨瞄一眼屏幕上的示例。<br><span class=\"wn2\">写完信后,请按下方按钮。</span>",exCap:"根据您填写的内容写成的示例信",fold:"前往受理",sendMsg:"辛苦了。\n愿您的话语能顺利传达给今天想起的那个人。\n请到外面办理受理。",count:"{n} 秒后将返回首页",
 },
@@ -559,7 +560,7 @@ ja:{touch:"画面をタッチしてください",touchShort:"タッチ",
  paperHead:"その人に伝えたい言葉を一言二言残してください",undo:"元に戻す",clearAll:"すべて消す",doneWrite:"書き終えました",
  sTitle:"6種類のハンドクリームの香りを試して、<br>その人に贈りたい香りを選んでください",sSub:"香りについて詳しく知りたい方は、下の「詳しく見る」をタップしてください",
  more:"詳しく見る",pick:"この香りに決める",picked:"この香りに決めました",todo:"詳細は準備中です。",
- delChar:"一文字消す", rLead:"あなたに贈りたい香り", unpick:"選択を解除",loadH:"お手紙を書く準備をしています",helpMsg:"問題が起きたら、<br>外にいるスタッフをお呼びください。",ok:"OK",loadM:["便箋を選んでいます", "万年筆のペン先を選んでいます", "インクを入れています"], signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
+ delChar:"一文字消す", rLead:"あなたに贈りたい香り", unpick:"選択を解除",loadH:"お手紙を書く準備をしています",helpMsg:"問題が起きたら、<br>外にいるスタッフをお呼びください。",ok:"OK",toStart:"最初に戻る",loadM:["便箋を選んでいます", "万年筆のペン先を選んでいます", "インクを入れています"], signTitle:"最後に署名してください",signCap:"署名は受付票に一緒に印刷されます",redo:"書き直す",submit:"受け付ける",
  rTitle:"受付票",rStamp:"受取",rFoot:"伝えられなかった言葉をお預かりしました。<br>スタッフに受付票をお見せください。",
  writeNote:"手前にある便箋を選んで、今思い浮かんだ人に伝えたい言葉を書いてください。<br>思いつかないときは、画面の例をちらっと見ても大丈夫です。<br><span class=\"wn2\">書き終えたら、下のボタンを押してください。</span>",exCap:"入力内容から書いた、手紙の例です",fold:"受付へ進む",sendMsg:"おつかれさまでした。\n今日思い浮かべたあの人に、あなたの言葉が届きますように。\n外に出て、受付をお願いします。",count:"{n}秒後に最初の画面に戻ります",
 }
@@ -1355,6 +1356,7 @@ function applyLang(){
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lang = b.dataset.lang; applyLang(); poke(); }));
 $('#helpBtn').addEventListener('click', e => { e.stopPropagation(); $('#help').classList.add('on'); });
+$('#helpHome').addEventListener('click', () => { $('#help').classList.remove('on'); reset(); });
 $('#helpOk').addEventListener('click', () => $('#help').classList.remove('on'));
 $('#help').addEventListener('click', e => { if(e.target.id === 'help') $('#help').classList.remove('on'); });
 document.addEventListener('gesturestart', e => e.preventDefault());
